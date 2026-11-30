@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 export type Lang = "km" | "en";
 
-const KEY = "eroxii:lang";
+const KEY   = "eroxii:lang";
+const EVENT = "eroxii:lang";
 
 type LangState = {
   lang:    Lang;
@@ -13,26 +14,44 @@ type LangState = {
 
 const LangContext = createContext<LangState>({ lang: "km", setLang: () => {} });
 
-// Khmer first, English on request; the choice is remembered on this browser for every page.
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("km");
+// The language lives in localStorage, read through useSyncExternalStore: Khmer on the server and on a
+// first visit, the saved choice afterwards, and every page follows a change at once.
+// chosen: this visit's choice, used when storage is blocked (private mode, disabled cookies).
+let chosen: Lang | null = null;
 
-  useEffect(() => {
+function readLang(): Lang {
+  if (chosen) return chosen;
+  try {
+    return localStorage.getItem(KEY) === "en" ? "en" : "km";
+  } catch {
+    return "km";
+  }
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore(subscribe, readLang, () => "km" as Lang);
+
+  const setLang = useCallback((l: Lang) => {
+    chosen = l;
     try {
-      const saved = localStorage.getItem(KEY);
-      if (saved === "km" || saved === "en") setLang(saved);
+      localStorage.setItem(KEY, l);
     } catch {
-      /* storage unavailable: stay in Khmer */
+      /* not remembered: the page still switches for this visit */
     }
+    window.dispatchEvent(new Event(EVENT));
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    try {
-      localStorage.setItem(KEY, lang);
-    } catch {
-      /* not remembered */
-    }
   }, [lang]);
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;

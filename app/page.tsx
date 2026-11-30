@@ -9,6 +9,7 @@ import {
 import { usePick } from "@/lib/i18n";
 import { ButtonLink, Card, IconTile, Pill, Section, SectionHead, Shot, Stat } from "@/components/ui";
 import { CONTACT } from "@/components/Footer";
+import { useShotSrc } from "@/components/Walkthrough";
 
 const PRODUCTS = [
   {
@@ -70,6 +71,7 @@ const STEPS = [
 
 export default function Home() {
   const pick = usePick();
+  const src  = useShotSrc();
 
   return (
     <>
@@ -91,7 +93,7 @@ export default function Home() {
               <ButtonLink href="/parking" icon={SquareParking} variant="outline">{pick({ km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" })}</ButtonLink>
             </div>
           </div>
-          <Shot src="/shots/cashier-dashboard.png" alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
+          <Shot src={src("pay")} alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
         </div>
       </Section>
 

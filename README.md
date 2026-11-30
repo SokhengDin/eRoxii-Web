@@ -1,9 +1,9 @@
-# eRoxii Landing Page — Next.js 15 + Tailwind v4
+# eRoxii website (Next.js 16, Tailwind v4, bun)
 
 Production-ready marketing page for **eRoxii** (ElectRobonics Matrix and Innovative Integration).
 
 ## Stack
-- **Next.js 15** (App Router, React 19)
+- **Next.js 16** (App Router, React 19.3), built and run with **bun**
 - **Tailwind CSS v4** (PostCSS, `@theme` config)
 - **TypeScript** strict mode
 - **lucide-react** icons
@@ -12,9 +12,10 @@ Production-ready marketing page for **eRoxii** (ElectRobonics Matrix and Innovat
 
 ## Quick start
 ```bash
-pnpm install        # or npm install / yarn
-pnpm dev            # http://localhost:3000
-pnpm build && pnpm start
+bun install
+bun dev             # http://localhost:3000
+bun run lint        # ESLint (flat config)
+bun run build && bun start
 ```
 
 ## Project structure
@@ -48,8 +49,9 @@ public/
 - +855 011 542 766
 - Phnom Penh, Cambodia
 
-## Deployment
-Drop onto **Vercel** (`vercel`) — zero config. Works on any Node 20+ host.
-
----
 © 2026 eRoxii · ElectRobonics Matrix and Innovative Integration
+
+## Deploy
+`docker compose up -d --build` builds the image with bun and runs `bun server.js` (Next standalone output).
+The container joins the external `proxy_network` and only exposes port 3000 to it; the reverse proxy
+routes eroxii.com to `eroxii-web:3000`. No host port is published.

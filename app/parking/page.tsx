@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   BadgeCheck, Banknote, Camera, CarFront, CircleCheck, Cpu, ExternalLink, EyeOff, FileSpreadsheet,
@@ -10,6 +11,8 @@ import type { LucideIcon } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
 import { ButtonLink, Card, Feature, IconTile, Pill, Section, SectionHead, Shot, Stat, cx } from "@/components/ui";
+import { Walkthrough, useShotSrc, type Step } from "@/components/Walkthrough";
+import { Gallery, type GalleryItem } from "@/components/Gallery";
 
 type T = { km: string; en: string };
 
@@ -19,7 +22,7 @@ const ROLES: { key: string; icon: LucideIcon; name: T; shot: string; lead: T; ca
     key:  "cashier",
     icon: Wallet,
     name: { km: "បេឡាករ", en: "Cashier" },
-    shot: "/shots/cashier-dashboard.png",
+    shot: "pay",
     lead: { km: "រថយន្តដែលកំពុងចេញ មកលើអេក្រង់ ជាមួយរូបភាពចូល និងចេញ តម្លៃ និងប៊ូតុងបង់ប្រាក់។", en: "The car at the exit comes up with its entry and exit photos, the price and the pay buttons." },
     can:  [
       { km: "ទទួលប្រាក់រៀល ឬដុល្លារ ហើយគណនាប្រាក់អាប់ជារៀល", en: "Takes riel or dollars and works out the change in riel" },
@@ -33,7 +36,7 @@ const ROLES: { key: string; icon: LucideIcon; name: T; shot: string; lead: T; ca
     key:  "security",
     icon: ShieldCheck,
     name: { km: "សន្តិសុខ", en: "Security" },
-    shot: "/shots/guard-dashboard.png",
+    shot: "guard",
     lead: { km: "មើលរថយន្ត និងច្រក ដោយមិនឃើញប្រាក់ ហើយមិនអាចទទួលប្រាក់បាន។", en: "Watches the cars and gates, never sees an amount and cannot take money." },
     can:  [
       { km: "មើលរថយន្តចូល ចេញ និងចតនៅខាងក្នុង", en: "Sees cars coming in, going out and parked" },
@@ -46,7 +49,7 @@ const ROLES: { key: string; icon: LucideIcon; name: T; shot: string; lead: T; ca
     key:  "manager",
     icon: UserCog,
     name: { km: "អ្នកគ្រប់គ្រង", en: "Manager" },
-    shot: "/shots/manager-review.png",
+    shot: "review",
     lead: { km: "ពិនិត្យករណីពិសេសទាំងអស់ ជាមួយរូបភាព ហើយទទួលយក ឬមិនយល់ព្រម។", en: "Reviews every unusual case with its photos, then accepts or disputes it." },
     can:  [
       { km: "កែតម្លៃ ជាមួយមូលហេតុដែលត្រូវកត់ត្រា", en: "Changes a price, with a reason that is recorded" },
@@ -60,7 +63,7 @@ const ROLES: { key: string; icon: LucideIcon; name: T; shot: string; lead: T; ca
     key:  "owner",
     icon: KeyRound,
     name: { km: "ម្ចាស់", en: "Owner" },
-    shot: "/shots/owner-reports.png",
+    shot: "reports",
     lead: { km: "របាយការណ៍ចំណូល ការចត និងបុគ្គលិក ជា PDF ឬ Excel ផ្ញើតាម Telegram តាមពេលកំណត់។", en: "Revenue, parking and staff reports as PDF or Excel, sent to Telegram on a schedule." },
     can:  [
       { km: "របាយការណ៍ ១៦ ប្រភេទ ពីចំណូលដល់ប្រាក់ខែ", en: "16 reports, from revenue to salaries" },
@@ -71,11 +74,37 @@ const ROLES: { key: string; icon: LucideIcon; name: T; shot: string; lead: T; ca
   },
 ];
 
-const FLOW = [
-  { icon: Camera,       title: { km: "រថយន្តមកដល់", en: "A car arrives" },              body: { km: "កាមេរ៉ាអានស្លាកលេខ និងថតរូបរថយន្ត។", en: "The camera reads the plate and photographs the car." } },
-  { icon: BadgeCheck,   title: { km: "ប្រព័ន្ធសម្រេច", en: "The system decides" },        body: { km: "សមាជិកចូលដោយស្វ័យប្រវត្តិ ភ្ញៀវទទួលសំបុត្រ QR។ គ្មានបុគ្គលិកនៅវេន នោះច្រកនៅបិទ។", en: "Members go straight in, visitors get a QR ticket. With no one on shift, the gate stays closed." } },
-  { icon: Banknote,     title: { km: "បង់ប្រាក់ពេលចេញ", en: "Pay on the way out" },     body: { km: "តម្លៃគិតតាមម៉ោង។ បង់ជាសាច់ប្រាក់រៀល ដុល្លារ ឬ KHQR ហើយច្រកបើក។", en: "The price follows the tariff. Pay in riel, dollars or KHQR, and the gate opens." } },
-  { icon: ReceiptText,  title: { km: "កត់ត្រាទាំងអស់", en: "Everything recorded" },     body: { km: "ការចត ប្រាក់ និងវេនការងារ ចូលក្នុងរបាយការណ៍ និងប្រវត្តិសកម្មភាព។", en: "Sessions, money and shifts go into the reports and the activity log." } },
+// One day at the gate, in the order it happened, each with the screen it produced.
+const DAY: Step[] = [
+  { shot: "login",       icon: LogIn,       who: { km: "បុគ្គលិកទាំងអស់", en: "Everyone" },  title: { km: "ចូលប្រព័ន្ធ", en: "Sign in" },
+    body: { km: "បុគ្គលិកម្នាក់ៗចូលដោយគណនីរបស់ខ្លួន។ អ្នកគ្រប់គ្រង និងម្ចាស់ត្រូវការលេខកូដពីរជាន់ (2FA) ផងដែរ។", en: "Each person signs in with their own account. Managers and the owner also enter a two-factor code." } },
+  { shot: "guard",       icon: ShieldCheck, who: { km: "សន្តិសុខ", en: "Security" },          title: { km: "រថយន្តមកដល់ច្រកចេញ", en: "A car reaches the exit" },
+    body: { km: "សន្តិសុខឃើញរូបភាពពេលចូល និងចេញ ប៉ុន្តែមិនឃើញតម្លៃ។ ច្រកបើកតែពេលបេឡាករទទួលប្រាក់រួច។", en: "Security sees the entry and exit photos but no price. The gate opens only once the cashier has been paid." } },
+  { shot: "pay",         icon: Wallet,      who: { km: "បេឡាករ", en: "Cashier" },             title: { km: "បេឡាករទទួលប្រាក់", en: "The cashier takes the money" },
+    body: { km: "តម្លៃគិតតាមម៉ោង។ បេឡាករជ្រើសរៀល ដុល្លារ ឬ KHQR ហើយប្រព័ន្ធគណនាប្រាក់អាប់។", en: "The price follows the tariff. The cashier picks riel, dollars or KHQR and the system works out the change." } },
+  { shot: "paid",        icon: CircleCheck, who: { km: "បេឡាករ", en: "Cashier" },             title: { km: "ច្រកបើក", en: "The gate opens" },
+    body: { km: "ពេលបង់រួច ប្រព័ន្ធបញ្ជាឱ្យច្រកបើក ហើយការចតត្រូវបានបិទ។", en: "Once paid, the system tells the gate to open and the session is closed." } },
+  { shot: "noentry",     icon: SearchX,     who: { km: "បេឡាករ", en: "Cashier" },             title: { km: "រថយន្តគ្មានកំណត់ត្រាចូល", en: "A car with no entry record" },
+    body: { km: "ប្រព័ន្ធបង្ហាញរថយន្តស្រដៀងៗដែលទើបចូល និងតម្លៃ ២៤ ម៉ោងដែលស្នើ។ ករណីនេះទៅអ្នកគ្រប់គ្រងពិនិត្យ។", en: "The system shows similar recent entries and the suggested 24-hour price. The case goes to a manager for review." } },
+  { shot: "review",      icon: BadgeCheck,  who: { km: "អ្នកគ្រប់គ្រង", en: "Manager" },      title: { km: "អ្នកគ្រប់គ្រងពិនិត្យករណី", en: "The manager reviews the cases" },
+    body: { km: "ករណីពិសេសនីមួយៗមានរូបភាព ឈ្មោះបុគ្គលិក និងមូលហេតុ។ អ្នកគ្រប់គ្រងទទួលយក ឬមិនយល់ព្រម។", en: "Each unusual case comes with its photos, the staff member and the reason. The manager accepts or disputes it." } },
+  { shot: "blind",       icon: Wallet,      who: { km: "បេឡាករ", en: "Cashier" },             title: { km: "រាប់ប្រាក់ចុងវេន", en: "Counting the drawer" },
+    body: { km: "បេឡាកររាប់ប្រាក់ក្នុងថត ដោយមិនឃើញចំនួនដែលគួរមាន។", en: "The cashier counts the drawer without seeing what it should hold." } },
+  { shot: "blindresult", icon: ReceiptText, who: { km: "បេឡាករ", en: "Cashier" },             title: { km: "ភាពខុសគ្នាបន្ទាប់ពីបិទវេន", en: "The difference, after closing" },
+    body: { km: "បន្ទាប់ពីបិទវេនទើបបង្ហាញ។ នៅទីនេះខ្វះ ៥០០ រៀល ហើយវាត្រូវបានកត់ត្រា។", en: "It shows only once the shift is closed. Here the drawer is 500 riel short, and that is recorded." } },
+  { shot: "payroll",     icon: Users,       who: { km: "អ្នកគ្រប់គ្រង", en: "Manager" },      title: { km: "ប្រាក់ខែពីវេនពិត", en: "Payroll from real shifts" },
+    body: { km: "ម៉ោង និងប្រាក់ខែគណនាពីវេនការងារ ហើយបង្ហាញបុគ្គលិកដែលមិនទាន់មានអត្រាប្រាក់ខែ។", en: "Hours and pay come from the shifts worked, and staff without an hourly rate are flagged." } },
+  { shot: "reports",     icon: FileSpreadsheet, who: { km: "ម្ចាស់", en: "Owner" },           title: { km: "ម្ចាស់អានរបាយការណ៍", en: "The owner reads the reports" },
+    body: { km: "ចំណូលតាមថ្ងៃ តាមច្រក និងតាមវិធីបង់ប្រាក់ ជា PDF ឬ Excel ផ្ញើតាម Telegram។", en: "Revenue by day, by gate and by payment method, as PDF or Excel, sent to Telegram." } },
+];
+
+const MORE: GalleryItem[] = [
+  { shot: "plates",    title: { km: "ស្លាកលេខ", en: "Plates" },               body: { km: "រថយន្តចូល ចេញ និងកំពុងចត ជាមួយស្ថានភាពច្បាស់លាស់។", en: "Cars in, out and parked, with how each visit ended." } },
+  { shot: "shifts",    title: { km: "វេនការងារ", en: "Shifts" },              body: { km: "វេននីមួយៗ ម៉ោងចាប់ផ្តើម និងបញ្ចប់ និងចំនួនដែលខ្វះ ឬលើស។", en: "Every shift, its start and end, and any short or over cash." } },
+  { shot: "tariffs",   title: { km: "តម្លៃ", en: "Tariffs" },                 body: { km: "តម្លៃតាមម៉ោង តាមប្រភេទយានយន្ត និងតាមច្រក។", en: "Prices by the hour, by vehicle type and by gate." } },
+  { shot: "customers", title: { km: "អតិថិជន", en: "Customers" },             body: { km: "សមាជិក រថយន្ត និងការជាវប្រចាំខែរបស់ពួកគេ។", en: "Members, their vehicles and their monthly subscriptions." } },
+  { shot: "stations",  title: { km: "ស្ថានីយ៍ និងឧបករណ៍", en: "Stations and devices" }, body: { km: "ច្រក កាមេរ៉ា និងម៉ាស៊ីនបោះពុម្ព ជាមួយស្ថានភាពផ្ទាល់។", en: "Gates, cameras and printers, with their live status." } },
+  { shot: "login",     title: { km: "ចូលប្រព័ន្ធ", en: "Sign in" },           body: { km: "ខ្មែរ ឬអង់គ្លេស ជ្រើសបាននៅលើអេក្រង់ចូល។", en: "Khmer or English, chosen on the sign-in screen." } },
 ];
 
 const CASES = [
@@ -105,6 +134,7 @@ const PIPELINE = [
 
 export default function Parking() {
   const pick              = usePick();
+  const src               = useShotSrc();
   const [role, setRole]   = useState(ROLES[0].key);
   const current           = ROLES.find((r) => r.key === role) ?? ROLES[0];
 
@@ -130,7 +160,7 @@ export default function Parking() {
               </ButtonLink>
             </div>
           </div>
-          <Shot src="/shots/cashier-dashboard.png" alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
+          <Shot src={src("pay")} alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
         </div>
       </Section>
 
@@ -143,25 +173,12 @@ export default function Parking() {
         </div>
       </Section>
 
-      <Section id="flow" wash>
+      <Section id="day" wash>
         <SectionHead
-          title={pick({ km: "រថយន្តឆ្លងកាត់ច្រកដូចម្តេច", en: "How a car passes through" })}
-          sub={pick({ km: "ពីពេលមកដល់ ដល់ពេលចេញ។", en: "From the moment it arrives to the moment it leaves." })}
+          title={pick({ km: "មួយថ្ងៃនៅច្រកចំណត", en: "A day at the gate" })}
+          sub={pick({ km: "អេក្រង់ពិតពីការសាកល្បងមួយថ្ងៃពេញ ពីការចូលប្រព័ន្ធ ដល់របាយការណ៍របស់ម្ចាស់។ ចុចលើជំហាននីមួយៗ។", en: "Real screens from one full day we walked through, from signing in to the owner's reports. Click any step." })}
         />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FLOW.map((s, i) => (
-            <li key={s.title.en}>
-              <Card className="h-full">
-                <div className="flex items-center gap-3">
-                  <IconTile icon={s.icon} />
-                  <span className="text-sm text-muted">{pick({ km: `ជំហាន ${"១២៣៤"[i]}`, en: `Step ${i + 1}` })}</span>
-                </div>
-                <h3 className="mt-3 font-semibold text-ink">{pick(s.title)}</h3>
-                <p className="mt-1.5 text-sm text-muted">{pick(s.body)}</p>
-              </Card>
-            </li>
-          ))}
-        </ol>
+        <Walkthrough steps={DAY} />
       </Section>
 
       <Section id="roles">
@@ -188,7 +205,7 @@ export default function Parking() {
           ))}
         </div>
         <div role="tabpanel" className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <Shot src={current.shot} alt={pick(current.name)} />
+          <Shot src={src(current.shot)} alt={pick(current.name)} />
           <Card>
             <div className="flex items-center gap-3">
               <IconTile icon={current.icon} />
@@ -255,7 +272,7 @@ export default function Parking() {
             </ol>
           </div>
           <div className="space-y-4">
-            <Shot src="/shots/owner-sessions.png" alt={pick({ km: "បញ្ជីស្លាកលេខដែលអានបាន", en: "List of plates read today" })} />
+            <Shot src={src("plates")} alt={pick({ km: "បញ្ជីស្លាកលេខដែលអានបាន", en: "List of plates read today" })} />
             <div className="grid grid-cols-2 gap-4">
               <Feature icon={Cpu} title={pick({ km: "ដំណើរការនៅទីតាំង", en: "Runs on site" })} body={pick({ km: "ច្រកនៅតែដំណើរការ ទោះអ៊ីនធឺណិតដាច់។", en: "Gates keep working when the internet is down." })} />
               <Feature icon={FileSpreadsheet} title={pick({ km: "របាយការណ៍ Excel និង PDF", en: "Excel and PDF reports" })} body={pick({ km: "ផ្ញើតាម Telegram ជារៀងរាល់ថ្ងៃ។", en: "Sent to Telegram every day." })} />
@@ -264,16 +281,24 @@ export default function Parking() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="screens">
+        <SectionHead
+          title={pick({ km: "អេក្រង់ផ្សេងទៀត", en: "More screens" })}
+          sub={pick({ km: "ចុចលើរូបណាមួយ ដើម្បីមើលធំ។", en: "Click any screen to see it full size." })}
+        />
+        <Gallery items={MORE} />
+      </Section>
+
+      <Section wash>
         <div className="flex flex-col items-start gap-5 rounded-xl bg-navy p-8 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-2xl font-bold">{pick({ km: "ដាក់ eRoxii ALPR នៅចំណតរបស់អ្នក", en: "Bring eRoxii ALPR to your parking" })}</h2>
             <p className="mt-1.5 text-slate-300">{pick({ km: "យើងដំឡើងកាមេរ៉ា ច្រក និងកម្មវិធី ហើយបង្ហាត់បុគ្គលិករបស់អ្នក។", en: "We install the cameras, gates and software, and train your staff." })}</p>
           </div>
-          <a href="/#contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-navy hover:bg-slate-100">
+          <Link href="/#contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-navy hover:bg-slate-100">
             <Mail className="size-4" aria-hidden />
             {pick({ km: "សុំការបង្ហាញ", en: "Request a demo" })}
-          </a>
+          </Link>
         </div>
       </Section>
     </>

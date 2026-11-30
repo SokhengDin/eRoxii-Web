@@ -122,6 +122,7 @@ export default function RootLayout({
   return (
     <html
       lang="km"
+      data-scroll-behavior="smooth"
       className={notoKhmer.variable}
     >
       <head>
