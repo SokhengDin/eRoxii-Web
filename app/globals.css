@@ -1,43 +1,53 @@
 @import "tailwindcss";
 
+/* eRoxii site look, shared with the product showcases (truck.eroxii.com): white and slate surfaces,
+   navy for primary actions, blue for icons and active states, thin slate borders, 8 px radius. */
 @theme {
-  --color-navy: #0D1F6B;
-  --color-navy-fg: #FFFFFF;
-  --font-sans: "Space Grotesk", "Battambang", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-khmer: "Battambang", "Space Grotesk", system-ui, sans-serif;
+  --color-navy:     #0f1e3d;
+  --color-navy-600: #1e2d4a;
+  --color-brand:    #2563eb;
+  --color-brand-50: #eff6ff;
+  --color-ink:      #0f172a;
+  --color-muted:    #64748b;
+  --color-line:     #e2e8f0;
+  --color-wash:     #f8fafc;
+
+  --font-sans: var(--font-noto-khmer), "Noto Sans Khmer", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-:root {
-  --navy: #0D1F6B;
+html {
+  scroll-behavior:     smooth;
+  scroll-padding-top:  5rem;
 }
 
-html,
 body {
-  background: #ffffff;
-  color: var(--navy);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-family: var(--font-sans);
+  background:              #ffffff;
+  color:                   var(--color-ink);
+  font-family:             var(--font-sans);
+  line-height:             1.6;
+  -webkit-font-smoothing:  antialiased;
 }
 
-html[lang="km"] body,
-.km-font {
-  font-family: var(--font-khmer);
+/* Khmer script needs more room above and below than Latin. */
+html[lang="km"] body {
+  line-height: 1.8;
 }
 
-html[lang="km"] .km-hero,
-.km-hero.km-hero {
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: 0;
+:focus-visible {
+  outline:        2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius:  6px;
 }
 
-::selection {
-  background: #0d1f6b;
-  color: #fff;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration:  0.001ms !important;
+  }
 }

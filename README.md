@@ -6,7 +6,8 @@ Production-ready marketing page for **eRoxii** (ElectRobonics Matrix and Innovat
 - **Next.js 15** (App Router, React 19)
 - **Tailwind CSS v4** (PostCSS, `@theme` config)
 - **TypeScript** strict mode
-- **next/font** — Space Grotesk (Latin), JetBrains Mono, Battambang (Khmer)
+- **lucide-react** icons
+- **next/font** with Noto Sans Khmer (Khmer and Latin)
 - Fully bilingual EN / ខ្មែរ (client-side toggle, persisted to localStorage)
 
 ## Quick start
@@ -18,23 +19,20 @@ pnpm build && pnpm start
 
 ## Project structure
 ```
-nextjs/
-├── app/
-│   ├── layout.tsx        # SEO metadata, JSON-LD, fonts, root HTML
-│   ├── page.tsx          # Main landing (client component)
-│   └── globals.css       # Tailwind v4 + theme tokens
-├── components/
-│   ├── Icons.tsx         # Outline icons (ring/tick motif)
-│   ├── Wordmark.tsx      # Logo + tagline with technical framing
-│   ├── Nav.tsx           # Sticky nav + EN/KM toggle
-│   ├── DashboardCard.tsx # Hero's live ALPR dashboard mock
-│   ├── Hero.tsx          # Hero + stats bar
-│   └── Sections.tsx      # Products, How-it-works, Investor, Blog, Footer
-├── lib/
-│   └── translations.ts   # EN + KM dictionary
-└── public/
-    ├── logo.png          # Brand mark
-    └── og-image.png      # 1200×630 social card
+app/
+  layout.tsx          SEO metadata, JSON-LD, Noto Sans Khmer, shared header and footer
+  page.tsx            Team home: products, how we work, partners, blog, contact
+  parking/page.tsx    Parking ALPR: role tour with real screens, hard cases, cash controls, AI
+  globals.css         Tailwind v4 theme (the same look as the product showcases)
+components/
+  Nav.tsx             Sticky header, KM / EN switch, mobile menu
+  Footer.tsx          Products, contacts (CONTACT is shared with the pages)
+  ui.tsx              Section, Card, Stat, Feature, IconTile, Pill, ButtonLink, Shot
+lib/
+  i18n.tsx            LangProvider, useLang, usePick ({ km, en } text pairs)
+public/
+  logo.png, og-image.png
+  shots/              Real screens of the parking app (eroxii-alpr-app)
 ```
 
 ## SEO included

@@ -1,30 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono, Battambang } from "next/font/google";
+import { Noto_Sans_Khmer } from "next/font/google";
 import "./globals.css";
+import { LangProvider } from "@/lib/i18n";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const battambang = Battambang({
-  subsets: ["khmer"],
-  weight: ["400", "700", "900"],
-  variable: "--font-battambang",
-  display: "swap",
+// One family for Khmer and Latin, the same as the product showcases.
+const notoKhmer = Noto_Sans_Khmer({
+  subsets:  ["khmer", "latin"],
+  weight:   ["400", "500", "600", "700"],
+  variable: "--font-noto-khmer",
+  display:  "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0D1F6B",
+  themeColor: "#0f1e3d",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eroxii.com"),
   title: {
     default:
-      "eRoxii — Intelligent Infrastructure for the Real World | AI + IoT · Cambodia",
+      "eRoxii | AI vision and IoT systems built in Cambodia",
     template: "%s | eRoxii",
   },
   description:
@@ -71,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "eRoxii",
-    title: "eRoxii — Intelligent Infrastructure. Built for the Real World.",
+    title: "eRoxii | Intelligent infrastructure for real work",
     description:
       "AI vision systems & IoT platforms deployed at scale — from smart parking gates to solar energy grids across Cambodia.",
     url: "https://eroxii.com/",
@@ -88,7 +78,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "eRoxii — Intelligent Infrastructure. Built for the Real World.",
+    title: "eRoxii | Intelligent infrastructure for real work",
     description:
       "AI vision systems & IoT platforms deployed at scale across Cambodia.",
     images: ["/og-image.png"],
@@ -131,8 +121,8 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrains.variable} ${battambang.variable}`}
+      lang="km"
+      className={notoKhmer.variable}
     >
       <head>
         <script
@@ -140,7 +130,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <LangProvider>
+          <Nav />
+          <main>{children}</main>
+          <Footer />
+        </LangProvider>
+      </body>
     </html>
   );
 }
