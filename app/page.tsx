@@ -94,7 +94,7 @@ export default function Home() {
               <ButtonLink href="/parking" icon={SquareParking} variant="outline">{pick({ km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" })}</ButtonLink>
             </div>
           </div>
-          <Shot src={src("pay")} alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
+          <Shot priority src={src("pay")} alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
         </div>
       </Section>
 

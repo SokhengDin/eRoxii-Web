@@ -169,7 +169,7 @@ export default function Parking() {
               </ButtonLink>
             </div>
           </div>
-          <Shot src={src("pay")} alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
+          <Shot priority src={src("pay")} alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
         </div>
       </Section>
 

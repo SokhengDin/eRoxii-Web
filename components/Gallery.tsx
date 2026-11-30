@@ -22,7 +22,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
           <li key={it.shot}>
             <button type="button" onClick={() => setOpen(it)} className="group block w-full text-left">
               <span className="relative block overflow-hidden rounded-xl border border-line bg-white shadow-sm transition-colors group-hover:border-blue-200">
-                <img src={src(it.shot)} alt={pick(it.title)} width={2160} height={1350} loading="lazy" className="block h-auto w-full" />
+                <img src={src(it.shot)} srcSet={`${src(it.shot).replace(/\.webp$/, "-sm.webp")} 960w, ${src(it.shot)} 2160w`} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" decoding="async" alt={pick(it.title)} width={2160} height={1350} loading="lazy" className="block aspect-[16/10] h-auto w-full bg-wash" />
                 <span className="absolute right-2.5 top-2.5 inline-flex size-8 items-center justify-center rounded-lg bg-white/95 text-ink opacity-0 shadow transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Maximize2 className="size-4" aria-hidden />
                 </span>

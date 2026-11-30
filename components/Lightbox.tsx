@@ -23,7 +23,7 @@ export function Lightbox({ src, alt, onClose }: { src: string | null; alt: strin
 
   if (!src) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-2 sm:p-4 overscroll-contain touch-pinch-zoom" onClick={onClose}>
       <button
         type="button"
         onClick={onClose}
@@ -32,7 +32,7 @@ export function Lightbox({ src, alt, onClose }: { src: string | null; alt: strin
       >
         <X className="size-5" />
       </button>
-      <img src={src} alt={alt} className="max-h-full max-w-full rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
+      <img src={src} alt={alt} decoding="async" className="max-h-full max-w-full rounded-lg bg-white shadow-2xl" onClick={(e) => e.stopPropagation()} />
     </div>
   );
 }

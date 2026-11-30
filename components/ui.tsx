@@ -87,11 +87,22 @@ export function ButtonLink({ href, children, icon: Icon, variant = "primary", ex
 }
 
 // Shot: a real screen of a product in a browser-like frame.
-// Five screens in all, small PNGs: loaded at once so a scroll never shows an empty frame.
-export function Shot({ src, alt, className }: { src: string; alt: string; className?: string }) {
+// Phones get the 960 px copy; the first screen on a page (priority) loads at once, the rest when scrolled near.
+export function Shot({ src, alt, className, priority = false }: { src: string; alt: string; className?: string; priority?: boolean }) {
   return (
     <figure className={cx("overflow-hidden rounded-xl border border-line bg-white shadow-lg shadow-slate-900/5", className)}>
-      <img src={src} alt={alt} width={1440} height={900} className="block h-auto w-full" decoding="async" />
+      <img
+        src={src}
+        srcSet={`${src.replace(/\.webp$/, "-sm.webp")} 960w, ${src} 2160w`}
+        sizes="(min-width: 1024px) 640px, 100vw"
+        alt={alt}
+        width={2160}
+        height={1350}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        className="block aspect-[16/10] h-auto w-full bg-wash"
+      />
     </figure>
   );
 }

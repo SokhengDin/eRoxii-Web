@@ -49,7 +49,7 @@ export function QuoteForm() {
     }
     setState("sending");
     try {
-      const res  = await fetch("/api/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...q, lang }) });
+      const res  = await fetch("/api/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...q, lang }), signal: AbortSignal.timeout(20_000) });
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.ok) { setState("sent"); setQ(EMPTY); return; }
       if (res.status === 422 && body.fields) { setErrors(body.fields); setState("idle"); return; }
@@ -155,7 +155,7 @@ export function QuoteForm() {
 }
 
 function input(bad: boolean) {
-  return cx("w-full rounded-lg border bg-white px-3 py-2.5 text-sm outline-none focus:border-brand", bad ? "border-red-400" : "border-line");
+  return cx("w-full rounded-lg border bg-white px-3 py-2.5 text-base outline-none sm:text-sm focus:border-brand", bad ? "border-red-400" : "border-line");
 }
 
 function Field({ id, label, required, error, hint, wide, children }: {
