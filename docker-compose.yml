@@ -3,6 +3,10 @@ services:
     build: .
     container_name: eroxii-web
     restart: unless-stopped
+    # Quotation requests go to Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (see .env.example).
+    env_file:
+      - path: .env
+        required: false
     # Reached only through the reverse proxy on the shared network: no host ports.
     expose:
       - "3000"

@@ -22,6 +22,7 @@ const PRODUCTS = [
     tags:  ["YOLO + OCR", "Gate relay", "KHQR"],
     links: [
       { href: "/parking", label: { km: "មើលប្រព័ន្ធ", en: "See the system" }, external: false },
+      { href: "/parking#quote", label: { km: "ស្នើសុំតម្លៃ", en: "Request a quote" }, external: false },
       { href: "https://alpr-condo-271.eroxii.com/dashboard", label: { km: "ផ្ទាំងគ្រប់គ្រងផ្ទាល់", en: "Live dashboard" }, external: true },
     ],
   },

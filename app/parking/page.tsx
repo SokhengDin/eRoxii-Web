@@ -5,7 +5,7 @@ import { useState } from "react";
 import {
   BadgeCheck, Banknote, Camera, CarFront, CircleCheck, Cpu, ExternalLink, EyeOff, FileSpreadsheet,
   Fingerprint, Gauge, KeyRound, Languages, LogIn, Mail, PlugZap, QrCode, ReceiptText, Repeat2,
-  ScanLine, SearchX, ShieldCheck, SquareParking, TicketX, UserCog, UserRound, Users, Wallet,
+  Phone, ScanLine, SearchX, ShieldCheck, SquareParking, TicketX, UserCog, UserRound, Users, Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -13,6 +13,8 @@ import { usePick } from "@/lib/i18n";
 import { ButtonLink, Card, Feature, IconTile, Pill, Section, SectionHead, Shot, Stat, cx } from "@/components/ui";
 import { Walkthrough, useShotSrc, type Step } from "@/components/Walkthrough";
 import { Gallery, type GalleryItem } from "@/components/Gallery";
+import { QuoteForm } from "@/components/QuoteForm";
+import { CONTACT } from "@/components/Footer";
 
 type T = { km: string; en: string };
 
@@ -107,6 +109,13 @@ const MORE: GalleryItem[] = [
   { shot: "login",     title: { km: "ចូលប្រព័ន្ធ", en: "Sign in" },           body: { km: "ខ្មែរ ឬអង់គ្លេស ជ្រើសបាននៅលើអេក្រង់ចូល។", en: "Khmer or English, chosen on the sign-in screen." } },
 ];
 
+// What happens after a quotation request, in order.
+const NEXT = [
+  { title: { km: "យើងទាក់ទងអ្នក", en: "We contact you" },         body: { km: "ក្នុងរយៈពេល ១ ថ្ងៃធ្វើការ តាមទូរស័ព្ទ ឬអ៊ីមែល។", en: "Within one working day, by phone or email." } },
+  { title: { km: "យើងមកមើលទីតាំង", en: "We visit the site" },      body: { km: "ពិនិត្យច្រក ចំនួនរថយន្ត ភ្លើង និងអ៊ីនធឺណិត។", en: "We look at the lanes, the traffic, power and internet." } },
+  { title: { km: "អ្នកទទួលបានតម្លៃ", en: "You get a price" },     body: { km: "តម្លៃច្បាស់លាស់សម្រាប់ឧបករណ៍ កម្មវិធី ការដំឡើង និងការបង្ហាត់។", en: "A clear price for hardware, software, installation and training." } },
+];
+
 const CASES = [
   { icon: SearchX,  title: { km: "រថយន្តចេញ ដោយគ្មានការចូល", en: "A car leaves with no entry record" }, body: { km: "បេឡាករឃើញតម្លៃ ២៤ ម៉ោងដែលស្នើ។ ការគិតតិចជាងនេះ ត្រូវការអ្នកគ្រប់គ្រង។", en: "The cashier sees the suggested 24-hour price. Charging less needs a manager." } },
   { icon: Repeat2,  title: { km: "រថយន្តចូលពីរដង", en: "A car enters twice" },                body: { km: "ការចតចាស់បិទដោយគ្មានការគិតថ្លៃ ហើយករណីនេះផ្ញើទៅឱ្យពិនិត្យ។", en: "The old session closes with no charge and the case goes to review." } },
@@ -154,7 +163,7 @@ export default function Parking() {
               })}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href="/#contact" icon={Mail}>{pick({ km: "សុំការបង្ហាញ", en: "Request a demo" })}</ButtonLink>
+              <ButtonLink href="#quote" icon={Mail}>{pick({ km: "ស្នើសុំតម្លៃ", en: "Request a quote" })}</ButtonLink>
               <ButtonLink href="https://alpr-condo-271.eroxii.com/dashboard" icon={ExternalLink} variant="outline" external>
                 {pick({ km: "ផ្ទាំងគ្រប់គ្រងផ្ទាល់", en: "Live dashboard" })}
               </ButtonLink>
@@ -289,16 +298,31 @@ export default function Parking() {
         <Gallery items={MORE} />
       </Section>
 
-      <Section wash>
-        <div className="flex flex-col items-start gap-5 rounded-xl bg-navy p-8 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <Section id="quote" wash>
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.5fr]">
           <div>
-            <h2 className="text-2xl font-bold">{pick({ km: "ដាក់ eRoxii ALPR នៅចំណតរបស់អ្នក", en: "Bring eRoxii ALPR to your parking" })}</h2>
-            <p className="mt-1.5 text-slate-300">{pick({ km: "យើងដំឡើងកាមេរ៉ា ច្រក និងកម្មវិធី ហើយបង្ហាត់បុគ្គលិករបស់អ្នក។", en: "We install the cameras, gates and software, and train your staff." })}</p>
+            <h2 className="text-2xl font-bold text-ink sm:text-[1.75rem]">{pick({ km: "ស្នើសុំតម្លៃ", en: "Request a quote" })}</h2>
+            <p className="mt-2 text-muted">
+              {pick({ km: "ប្រាប់យើងពីចំណតរបស់អ្នក ហើយយើងនឹងផ្ញើតម្លៃសម្រាប់កាមេរ៉ា ច្រក កម្មវិធី និងការដំឡើង។ សម្រាប់ទីតាំងនៅកម្ពុជាប៉ុណ្ណោះ។",
+                     en: "Tell us about your car park and we will send a price for the cameras, gates, software and installation. For sites in Cambodia only." })}
+            </p>
+            <ol className="mt-6 space-y-3">
+              {NEXT.map((n, k) => (
+                <li key={n.title.en} className="flex gap-3">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">{k + 1}</span>
+                  <div>
+                    <p className="font-semibold text-ink">{pick(n.title)}</p>
+                    <p className="text-sm text-muted">{pick(n.body)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a href={CONTACT.phone.href} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline">
+              <Phone className="size-4" aria-hidden />
+              {pick({ km: "ឬទូរស័ព្ទមកយើង", en: "Or call us" })} {CONTACT.phone.label}
+            </a>
           </div>
-          <Link href="/#contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-navy hover:bg-slate-100">
-            <Mail className="size-4" aria-hidden />
-            {pick({ km: "សុំការបង្ហាញ", en: "Request a demo" })}
-          </Link>
+          <QuoteForm />
         </div>
       </Section>
     </>
