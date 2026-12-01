@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react";
 import { useLang, usePick } from "@/lib/i18n";
 import { cx } from "@/components/ui";
 import { LIVE_SHOTS, PlatePopups } from "@/components/LiveShot";
+import { asset, small } from "@/lib/asset";
 
 const SLIDE_MS   = 6500;
 const WALK_SIZES = "(min-width: 1280px) 1180px, 100vw";
@@ -22,12 +23,12 @@ export type Step = {
 // useShotSrc: the screen in the site's language (the app was walked through in Khmer and in English).
 export function useShotSrc() {
   const { lang } = useLang();
-  return useCallback((name: string) => `/shots/${lang}/${name}.webp`, [lang]);
+  return useCallback((name: string) => asset(`/shots/${lang}/${name}.webp`), [lang]);
 }
 
 // shotSet: a 960 px copy for phones and the full screen for wide displays.
 export function shotSet(full: string) {
-  return `${full.replace(/\.webp$/, "-sm.webp")} 960w, ${full} 2160w`;
+  return `${small(full)} 960w, ${full} 2160w`;
 }
 
 // Walkthrough: a day at the gate as a slide presentation. It plays by itself once on screen,

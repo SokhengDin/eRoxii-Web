@@ -5,6 +5,7 @@ import { EyeOff, LogIn, LogOut } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
 import { cx } from "@/components/ui";
+import { asset } from "@/lib/asset";
 
 // Real gate camera frames. The plates are blurred in the image files themselves, and the
 // readings shown are made up (2XX-...), so no real plate is ever published.
@@ -74,8 +75,8 @@ export function PlateDemo() {
       <div ref={ref} className="relative overflow-hidden bg-slate-900" style={{ aspectRatio: `${f.w} / ${f.h}` }}>
         <img
           key={f.id}
-          src={`/demo/${f.id}.webp`}
-          srcSet={`/demo/${f.id}-sm.webp 960w, /demo/${f.id}.webp 1600w`}
+          src={asset(`/demo/${f.id}.webp`)}
+          srcSet={`${asset(`/demo/${f.id}-sm.webp`)} 960w, ${asset(`/demo/${f.id}.webp`)} 1600w`}
           sizes="(min-width: 1024px) 640px, 100vw"
           alt={pick({ km: "រូបពីកាមេរ៉ាច្រក ស្លាកលេខត្រូវបានធ្វើឱ្យព្រិល", en: "Gate camera frame, with the plate blurred" })}
           width={f.w}

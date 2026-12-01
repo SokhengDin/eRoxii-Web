@@ -2,6 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { small } from "@/lib/asset";
 
 export const cx = clsx;
 
@@ -93,7 +94,7 @@ export function Shot({ src, alt, className, priority = false, children }: { src:
     <figure className={cx("relative overflow-hidden rounded-xl border border-line bg-white shadow-lg shadow-slate-900/5", className)}>
       <img
         src={src}
-        srcSet={`${src.replace(/\.webp$/, "-sm.webp")} 960w, ${src} 2160w`}
+        srcSet={`${small(src)} 960w, ${src} 2160w`}
         sizes="(min-width: 1024px) 640px, 100vw"
         alt={alt}
         width={2160}
