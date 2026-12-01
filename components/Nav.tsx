@@ -1,65 +1,88 @@
 "use client";
 
+import { LocalLink as Link } from "@/components/LocalLink";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Wordmark } from "./Wordmark";
-import { Menu } from "./Icons";
-import type { Lang, Translation } from "@/lib/translations";
+import { Languages, Mail, Menu, X } from "lucide-react";
 
-export function Nav({ t, lang, setLang }: { t: Translation; lang: Lang; setLang: (l: Lang) => void }) {
-  const [open, setOpen] = useState(false);
-  const items: [string, string][] = [
-    ["home", t.nav.home],
-    ["products", t.nav.products],
-    ["useCases", t.nav.useCases],
-    ["blog", t.nav.blog],
-    ["contact", t.nav.contact],
-  ];
+import { localized, useLang, usePick } from "@/lib/i18n";
+import { cx } from "@/components/ui";
+
+const LINKS = [
+  { href: "/#products", label: { km: "ផលិតផល", en: "Products" } },
+  { href: "/parking",   label: { km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" } },
+  { href: "/truck",     label: { km: "តាមដានរថយន្តដឹក", en: "Truck monitoring" } },
+  { href: "/solar",     label: { km: "តាមដានសូឡា", en: "Solar monitoring" } },
+  { href: "/#how",      label: { km: "របៀបយើងធ្វើការ", en: "How we work" } },
+  { href: "/#blog",     label: { km: "ប្លុក", en: "Blog" } },
+];
+
+export function Nav() {
+  const { lang, setLang } = useLang();
+  const pick              = usePick();
+  const path              = usePathname();
+  const [open, setOpen]   = useState(false);
+
+  const other    = lang === "km" ? "en" : "km";
+  const bare     = path.replace(/^\/en(?=\/|$)/, "") || "/";
+
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#0D1F6B]/15">
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-[84px] flex items-center justify-between">
-        <Wordmark logoSize={44} />
-        <nav className="hidden md:flex items-center gap-8">
-          {items.map(([k, label]) => (
-            <a key={k} href={`#${k}`} className="text-sm text-[#0D1F6B]/80 hover:text-[#0D1F6B] transition-colors relative py-1">
-              {label}
-            </a>
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+        <Link href="/" className="flex items-center gap-2 font-bold text-ink">
+          <img src="/logo.png" alt="" className="size-8" />
+          eRoxii
+        </Link>
+
+        <nav aria-label={pick({ km: "ម៉ឺនុយ", en: "Menu" })} className="mx-auto hidden items-center gap-7 md:flex">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={cx("text-sm transition-colors hover:text-ink", bare === l.href ? "font-semibold text-brand" : "text-muted")}
+            >
+              {pick(l.label)}
+            </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <LangToggle lang={lang} setLang={setLang} />
-          <button className="md:hidden text-[#0D1F6B]" onClick={() => setOpen((o) => !o)} aria-label="menu">
-            <Menu />
+
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          {/* A real link to the same page in the other language, so search engines find both. */}
+          <a
+            href={localized(path, other)}
+            hrefLang={other}
+            lang={other}
+            onClick={(e) => { e.preventDefault(); setLang(other); }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm text-ink hover:bg-wash"
+          >
+            <Languages className="size-4" aria-hidden />
+            {lang === "km" ? "English" : "ខ្មែរ"}
+          </a>
+          <Link href="/#contact" className="hidden items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 sm:inline-flex">
+            <Mail className="size-4" aria-hidden />
+            {pick({ km: "ទំនាក់ទំនង", en: "Contact us" })}
+          </Link>
+          <button
+            type="button"
+            aria-label={pick({ km: "បើកម៉ឺនុយ", en: "Open menu" })}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-line md:hidden"
+          >
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
+
       {open && (
-        <div className="md:hidden border-t border-[#0D1F6B]/10 px-6 py-3 flex flex-col gap-3">
-          {items.map(([k, label]) => (
-            <a key={k} href={`#${k}`} onClick={() => setOpen(false)} className="text-sm text-[#0D1F6B]">
-              {label}
-            </a>
+        <nav className="border-t border-line bg-white px-5 py-3 md:hidden">
+          {[...LINKS, { href: "/#contact", label: { km: "ទំនាក់ទំនង", en: "Contact us" } }].map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-2 text-sm text-ink">
+              {pick(l.label)}
+            </Link>
           ))}
-        </div>
+        </nav>
       )}
     </header>
-  );
-}
-
-function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
-  return (
-    <div className="inline-flex items-center border border-[#0D1F6B]/30 text-[11px] font-mono tracking-wider">
-      <button
-        className={`px-2.5 py-1.5 ${lang === "en" ? "bg-[#0D1F6B] text-white" : "text-[#0D1F6B]"}`}
-        onClick={() => setLang("en")}
-      >
-        EN
-      </button>
-      <button
-        className={`px-2.5 py-1.5 km-font text-[12px] ${lang === "km" ? "bg-[#0D1F6B] text-white" : "text-[#0D1F6B]"}`}
-        onClick={() => setLang("km")}
-      >
-        ខ្មែរ
-      </button>
-    </div>
   );
 }
