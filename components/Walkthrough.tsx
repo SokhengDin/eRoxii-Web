@@ -110,7 +110,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; setHeld(true); }}
       onTouchEnd={onTouchEnd}
       className={cx(
-        "group/slides relative overflow-hidden rounded-2xl bg-navy text-white shadow-xl shadow-slate-900/10 outline-none focus-visible:ring-4 focus-visible:ring-brand/40",
+        "group/slides relative overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-xl shadow-slate-900/5 outline-none focus-visible:ring-4 focus-visible:ring-brand/30",
         full && "flex flex-col justify-center rounded-none",
       )}
     >
@@ -122,11 +122,11 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
             type="button"
             tabIndex={-1}
             onClick={() => setI(n)}
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/20"
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200"
           >
             <span
               key={n === i ? `${i}-${running}` : n}
-              className={cx("block h-full rounded-full bg-white", n < i ? "w-full" : n > i ? "w-0" : running ? "slide-fill" : "w-full opacity-60")}
+              className={cx("block h-full rounded-full bg-brand", n < i ? "w-full" : n > i ? "w-0" : running ? "slide-fill" : "w-full opacity-60")}
               style={n === i && running ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
             />
           </button>
@@ -134,26 +134,26 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
       </div>
 
       <div className="flex items-center gap-3 px-4 pb-3 pt-3 sm:px-6">
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10">
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
           <step.icon className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-blue-200">
+          <p className="text-xs text-muted">
             {pick({ km: `ស្លាយ ${i + 1} នៃ ${steps.length}`, en: `Slide ${i + 1} of ${steps.length}` })}
-            <span className="mx-2 inline-block h-3 w-px bg-white/30 align-middle" aria-hidden />
+            <span className="mx-2 inline-block h-3 w-px bg-line align-middle" aria-hidden />
             {pick(step.who)}
           </p>
-          <h3 className="truncate text-base font-semibold sm:text-xl">{pick(step.title)}</h3>
+          <h3 className="truncate text-base font-semibold text-ink sm:text-xl">{pick(step.title)}</h3>
         </div>
         <div className="flex shrink-0 gap-1.5">
           <button type="button" onClick={() => setPlaying((p) => !p)}
                   aria-label={playing ? pick({ km: "ផ្អាក", en: "Pause" }) : pick({ km: "ចាក់", en: "Play" })}
-                  className="inline-flex size-9 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20">
+                  className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-white text-ink hover:bg-wash">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
           <button type="button" onClick={toggleFull}
                   aria-label={full ? pick({ km: "ចេញពីពេញអេក្រង់", en: "Exit full screen" }) : pick({ km: "ពេញអេក្រង់", en: "Full screen" })}
-                  className="hidden size-9 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 sm:inline-flex">
+                  className="hidden size-9 items-center justify-center rounded-lg border border-line bg-white text-ink hover:bg-wash sm:inline-flex">
             {full ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
           </button>
         </div>
@@ -169,29 +169,29 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
           width={2160}
           height={1350}
           decoding="async"
-          className={cx("slide-in block aspect-[16/10] w-full rounded-xl bg-white object-contain",
+          className={cx("slide-in block aspect-[16/10] w-full rounded-xl border border-line bg-white object-contain",
                         full ? "max-h-full w-auto" : "h-auto")}
         />
 
         <button type="button" onClick={() => go(i - 1)} aria-label={pick({ km: "ស្លាយមុន", en: "Previous slide" })}
-                className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/80 text-white shadow-lg backdrop-blur hover:bg-navy sm:inline-flex sm:left-8">
+                className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-lg backdrop-blur hover:bg-white sm:inline-flex sm:left-8">
           <ChevronLeft className="size-6" />
         </button>
         <button type="button" onClick={() => go(i + 1)} aria-label={pick({ km: "ស្លាយបន្ទាប់", en: "Next slide" })}
-                className="absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/80 text-white shadow-lg backdrop-blur hover:bg-navy sm:inline-flex sm:right-8">
+                className="absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-lg backdrop-blur hover:bg-white sm:inline-flex sm:right-8">
           <ChevronRight className="size-6" />
         </button>
       </div>
 
       <div className="flex items-start gap-3 px-4 pb-5 pt-4 sm:px-6 sm:pb-6">
-        <p aria-live="polite" className="min-h-[3rem] flex-1 text-sm leading-relaxed text-blue-100 sm:text-base">{pick(step.body)}</p>
+        <p aria-live="polite" className="min-h-[3rem] flex-1 text-sm leading-relaxed text-muted sm:text-base">{pick(step.body)}</p>
         <div className="flex shrink-0 gap-2 sm:hidden">
           <button type="button" onClick={() => go(i - 1)} aria-label={pick({ km: "ស្លាយមុន", en: "Previous slide" })}
-                  className="inline-flex size-10 items-center justify-center rounded-lg bg-white/10">
+                  className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-white text-ink">
             <ChevronLeft className="size-5" />
           </button>
           <button type="button" onClick={() => go(i + 1)} aria-label={pick({ km: "ស្លាយបន្ទាប់", en: "Next slide" })}
-                  className="inline-flex size-10 items-center justify-center rounded-lg bg-white text-navy">
+                  className="inline-flex size-10 items-center justify-center rounded-lg bg-navy text-white">
             <ChevronRight className="size-5" />
           </button>
         </div>
