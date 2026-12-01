@@ -15,6 +15,7 @@ const WALK_SIZES = "(min-width: 1280px) 1180px, 100vw";
 export type Step = {
   shot:  string;
   image?: string;   // a picture in /public used instead of the app screen named by shot
+  ratio?: number;   // width / height of that picture (app screens are 16:10)
   icon:  LucideIcon;
   who:   { km: string; en: string };
   title: { km: string; en: string };
@@ -116,7 +117,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
       onTouchEnd={onTouchEnd}
       className={cx(
         "group/slides relative overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-xl shadow-slate-900/5 outline-none focus-visible:ring-4 focus-visible:ring-brand/30",
-        full && "flex flex-col justify-center rounded-none",
+        full && "flex h-dvh flex-col rounded-none border-0",
       )}
     >
       {/* Progress: one segment per slide; the current one fills while it plays. */}
@@ -164,8 +165,10 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
         </div>
       </div>
 
-      <div className={cx("relative px-2 sm:px-6", full && "flex min-h-0 flex-1 items-center justify-center")}>
-        <div className={cx("relative", full && "h-full")}>
+      {/* In full screen the picture area takes all the height left; the picture is the largest 16:10
+          box that fits in it (container units), so the plate popups stay on the picture. */}
+      <div className={cx("relative px-2 sm:px-6", full && "flex min-h-0 flex-1 items-center justify-center [container-type:size]")}>
+        <div className="relative" style={full ? { width: `min(100cqw, ${(step.ratio ?? 1.6) * 100}cqh)` } : undefined}>
           <img
             key={step.shot}
             src={srcOf(step)}
@@ -175,8 +178,8 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
             width={2160}
             height={1350}
             decoding="async"
-            className={cx("slide-in block aspect-[16/10] w-full rounded-xl border border-line bg-white object-contain",
-                          full ? "max-h-full w-auto" : "h-auto")}
+            className={cx("slide-in block h-auto w-full rounded-xl border border-line object-contain", step.ratio ? "bg-slate-100" : "bg-white")}
+            style={{ aspectRatio: full ? String(step.ratio ?? 1.6) : "1.6" }}
           />
           {LIVE_SHOTS.has(step.shot) && <PlatePopups key={src(step.shot)} src={src(step.shot)} />}
         </div>
@@ -191,7 +194,7 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
         </button>
       </div>
 
-      <div className="flex items-start gap-3 px-4 pb-5 pt-4 sm:px-6 sm:pb-6">
+      <div className={cx("flex items-start gap-3 px-4 pt-4 sm:px-6", full ? "pb-4" : "pb-5 sm:pb-6")}>
         <p aria-live="polite" className="min-h-[3rem] flex-1 text-sm leading-relaxed text-muted sm:text-base">{pick(step.body)}</p>
         <div className="flex shrink-0 gap-2 sm:hidden">
           <button type="button" onClick={() => go(i - 1)} aria-label={pick({ km: "ស្លាយមុន", en: "Previous slide" })}

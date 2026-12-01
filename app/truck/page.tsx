@@ -24,37 +24,37 @@ const COUNTS = { in: 4, out: 1, read: 5, trucks: 5 };
 // A delivery, as slides.
 const TRIP: Step[] = [
   {
-    shot: "arrive", image: "/truck/arrive.webp", icon: CircleArrowDown,
+    shot: "arrive", image: "/truck/arrive.webp", ratio: 16 / 9, icon: CircleArrowDown,
     who:   { km: "កាមេរ៉ាច្រកចូល", en: "Entry camera" },
     title: { km: "រថយន្តដឹកខ្សាច់មកដល់", en: "A sand truck arrives" },
     body:  { km: "កាមេរ៉ានៅច្រកចូលឃើញរថយន្ត ហើយចាប់ផ្តើមតាមដានវា ទោះវាឈប់ឱ្យគេត្រួតពិនិត្យក៏ដោយ។", en: "The entry camera sees the truck and starts following it, even while it stops to be checked." },
   },
   {
-    shot: "follow", image: "/truck/hero.webp", icon: Camera,
+    shot: "follow", image: "/truck/hero.webp", ratio: 32 / 27, icon: Camera,
     who:   { km: "កាមេរ៉ាទាំងបី", en: "All three cameras" },
     title: { km: "កាមេរ៉ាទាំងអស់តាមដានរថយន្តតែមួយ", en: "Every camera follows the same truck" },
     body:  { km: "កាមេរ៉ាទិដ្ឋភាពរួម ច្រកចូល និងច្រកចេញ ដឹងថាជារថយន្តតែមួយ ដូច្នេះវាត្រូវបានរាប់តែម្តងក្នុងមួយជើងដឹក។", en: "The overview, entry and exit cameras know it is one truck, so it is counted once per trip." },
   },
   {
-    shot: "read", image: "/truck/read.webp", icon: ScanLine,
+    shot: "read", image: "/truck/read.webp", ratio: 16 / 9, icon: ScanLine,
     who:   { km: "ប្រព័ន្ធ", en: "The system" },
     title: { km: "ស្លាកលេខត្រូវបានអាន", en: "The plate is read" },
     body:  { km: "ស្លាកលេខត្រូវបានអាន ហើយផ្ទៀងតាមទម្រង់ស្លាកលេខកម្ពុជា។ រូបថតត្រូវបានរក្សាទុកជាភស្តុតាង។", en: "The plate is read and checked against the Cambodian plate format. The photos are kept as proof." },
   },
   {
-    shot: "leave", image: "/truck/leave.webp", icon: CircleArrowUp,
+    shot: "leave", image: "/truck/leave.webp", ratio: 16 / 9, icon: CircleArrowUp,
     who:   { km: "កាមេរ៉ាច្រកចេញ", en: "Exit camera" },
     title: { km: "រថយន្តចាកចេញ", en: "The truck leaves" },
     body:  { km: "ពេលចេញ ជើងដឹកត្រូវបានបិទ។ ប្រព័ន្ធដឹងថារថយន្តនីមួយៗចូល និងចេញប៉ុន្មានដង។", en: "On the way out the trip is closed. The system knows how many times each truck came and went." },
   },
   {
-    shot: "telegram", image: "/truck/telegram.webp", icon: Send,
+    shot: "telegram", image: "/truck/telegram.webp", ratio: 600 / 995, icon: Send,
     who:   { km: "ក្រុម Telegram របស់ការដ្ឋាន", en: "The site's Telegram group" },
     title: { km: "ការជូនដំណឹងភ្លាមៗ", en: "An alert right away" },
     body:  { km: "ជើងដឹកនីមួយៗត្រូវបានផ្ញើទៅ Telegram ជាមួយរូបថត ម៉ោង ទិសដៅ និងចំនួនជើងដឹក។", en: "Each trip is posted to Telegram with photos, the time, the direction and the trip count." },
   },
   {
-    shot: "report", image: "/truck/report.webp", icon: FileSpreadsheet,
+    shot: "report", image: "/truck/report.webp", ratio: 1920 / 930, icon: FileSpreadsheet,
     who:   { km: "ម្ចាស់ការដ្ឋាន", en: "The site owner" },
     title: { km: "របាយការណ៍ប្រចាំថ្ងៃ", en: "The daily report" },
     body:  { km: "រៀងរាល់ថ្ងៃ របាយការណ៍ Excel និង PDF រាប់ជើងដឹកតាមរថយន្តនីមួយៗ ជាមួយអក្សរខ្មែរ។", en: "Every day an Excel and PDF report counts the trips per truck, with Khmer text." },
