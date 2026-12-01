@@ -6,6 +6,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { useLang, usePick } from "@/lib/i18n";
 import { cx } from "@/components/ui";
+import { LIVE_SHOTS, PlatePopups } from "@/components/LiveShot";
 
 const SLIDE_MS   = 6500;
 const WALK_SIZES = "(min-width: 1280px) 1180px, 100vw";
@@ -160,18 +161,21 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
       </div>
 
       <div className={cx("relative px-2 sm:px-6", full && "flex min-h-0 flex-1 items-center justify-center")}>
-        <img
-          key={step.shot}
-          src={src(step.shot)}
-          srcSet={shotSet(src(step.shot))}
-          sizes={WALK_SIZES}
-          alt={pick(step.title)}
-          width={2160}
-          height={1350}
-          decoding="async"
-          className={cx("slide-in block aspect-[16/10] w-full rounded-xl border border-line bg-white object-contain",
-                        full ? "max-h-full w-auto" : "h-auto")}
-        />
+        <div className={cx("relative", full && "h-full")}>
+          <img
+            key={step.shot}
+            src={src(step.shot)}
+            srcSet={shotSet(src(step.shot))}
+            sizes={WALK_SIZES}
+            alt={pick(step.title)}
+            width={2160}
+            height={1350}
+            decoding="async"
+            className={cx("slide-in block aspect-[16/10] w-full rounded-xl border border-line bg-white object-contain",
+                          full ? "max-h-full w-auto" : "h-auto")}
+          />
+          {LIVE_SHOTS.has(step.shot) && <PlatePopups key={src(step.shot)} src={src(step.shot)} />}
+        </div>
 
         <button type="button" onClick={() => go(i - 1)} aria-label={pick({ km: "ស្លាយមុន", en: "Previous slide" })}
                 className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/95 text-ink shadow-lg backdrop-blur hover:bg-white sm:inline-flex sm:left-8">
