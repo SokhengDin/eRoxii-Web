@@ -14,6 +14,7 @@ const WALK_SIZES = "(min-width: 1280px) 1180px, 100vw";
 
 export type Step = {
   shot:  string;
+  image?: string;   // a picture in /public used instead of the app screen named by shot
   icon:  LucideIcon;
   who:   { km: string; en: string };
   title: { km: string; en: string };
@@ -46,6 +47,8 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
   const step                    = steps[i];
   const running                 = playing && !held && visible;
 
+  const srcOf = useCallback((s: Step) => (s.image ? asset(s.image) : src(s.shot)), [src]);
+
   const go = useCallback((n: number) => setI((n + steps.length) % steps.length), [steps.length]);
 
   // Play only while the slides are on screen, and never for people who ask for less motion.
@@ -69,9 +72,9 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
       const s   = steps[(n + steps.length) % steps.length];
       const img = new Image();
       img.sizes  = WALK_SIZES;
-      img.srcset = shotSet(src(s.shot));
+      img.srcset = shotSet(srcOf(s));
     }
-  }, [i, steps, src]);
+  }, [i, steps, srcOf]);
 
   useEffect(() => {
     const onChange = () => setFull(document.fullscreenElement === stageRef.current);
@@ -165,8 +168,8 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
         <div className={cx("relative", full && "h-full")}>
           <img
             key={step.shot}
-            src={src(step.shot)}
-            srcSet={shotSet(src(step.shot))}
+            src={srcOf(step)}
+            srcSet={shotSet(srcOf(step))}
             sizes={WALK_SIZES}
             alt={pick(step.title)}
             width={2160}

@@ -11,6 +11,7 @@ import { cx } from "@/components/ui";
 const LINKS = [
   { href: "/#products", label: { km: "ផលិតផល", en: "Products" } },
   { href: "/parking",   label: { km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" } },
+  { href: "/truck",     label: { km: "តាមដានរថយន្តដឹក", en: "Truck monitoring" } },
   { href: "/#how",      label: { km: "របៀបយើងធ្វើការ", en: "How we work" } },
   { href: "/#blog",     label: { km: "ប្លុក", en: "Blog" } },
 ];

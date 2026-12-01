@@ -35,7 +35,7 @@ const PRODUCTS = [
     },
     tags:  ["Every camera", "Truck tracking", "Telegram"],
     links: [
-      { href: "https://truck.eroxii.com", label: { km: "មើលលទ្ធផល", en: "See the results" }, external: true },
+      { href: "/truck", label: { km: "មើលលទ្ធផល", en: "See the results" }, external: false },
     ],
   },
   {

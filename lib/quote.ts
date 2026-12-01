@@ -60,7 +60,11 @@ export type QuoteInput = {
   message?:  string;
   website?:  string;   // honeypot: people never see or fill it
   lang?:     "km" | "en";
+  product?:  string;   // which page sent it: a code from PRODUCTS
 };
+
+// The products a quote can be for.
+export const PRODUCTS: Record<string, string> = { parking: "Parking ALPR", truck: "Truck monitoring" };
 
 export type QuoteField = "name" | "phone" | "email" | "place" | "province" | "siteType" | "lanes" | "message";
 

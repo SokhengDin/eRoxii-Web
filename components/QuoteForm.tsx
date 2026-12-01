@@ -20,11 +20,12 @@ const FIELD_ERRORS: Partial<Record<QuoteField, { km: string; en: string }>> = {
   email: { km: "សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវ", en: "Enter a valid email" },
 };
 
-// QuoteForm: a quotation request for a parking site in Cambodia, sent to the team on Telegram.
-export function QuoteForm() {
+// QuoteForm: a quotation request for a site in Cambodia, sent to the team on Telegram.
+// product says which page it came from; siteType preselects the type of site.
+export function QuoteForm({ product = "parking", siteType = "" }: { product?: "parking" | "truck"; siteType?: string } = {}) {
   const pick                    = usePick();
   const { lang }                = useLang();
-  const [q, setQ]               = useState<QuoteInput>(EMPTY);
+  const [q, setQ]               = useState<QuoteInput>({ ...EMPTY, siteType });
   const [errors, setErrors]     = useState<ReturnType<typeof validateQuote>>({});
   const [state, setState]       = useState<"idle" | "sending" | "sent" | "failed" | "limited">("idle");
 
@@ -49,9 +50,9 @@ export function QuoteForm() {
     }
     setState("sending");
     try {
-      const res  = await fetch("/api/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...q, lang }), signal: AbortSignal.timeout(20_000) });
+      const res  = await fetch("/api/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...q, lang, product }), signal: AbortSignal.timeout(20_000) });
       const body = await res.json().catch(() => ({}));
-      if (res.ok && body.ok) { setState("sent"); setQ(EMPTY); return; }
+      if (res.ok && body.ok) { setState("sent"); setQ({ ...EMPTY, siteType }); return; }
       if (res.status === 422 && body.fields) { setErrors(body.fields); setState("idle"); return; }
       setState(res.status === 429 ? "limited" : "failed");
     } catch {
@@ -97,7 +98,7 @@ export function QuoteForm() {
             {PROVINCES.map((p) => <option key={p.code} value={p.code}>{pick(p.name)}</option>)}
           </select>
         </Field>
-        <Field id="place" label={pick({ km: "ឈ្មោះ ឬអាសយដ្ឋានចំណត", en: "Parking place (name or address)" })} required error={errorText("place")} wide>
+        <Field id="place" label={pick(product === "truck" ? { km: "ឈ្មោះ ឬអាសយដ្ឋានការដ្ឋាន", en: "Site (name or address)" } : { km: "ឈ្មោះ ឬអាសយដ្ឋានចំណត", en: "Parking place (name or address)" })} required error={errorText("place")} wide>
           <div className={cx("flex items-stretch overflow-hidden rounded-lg border bg-white focus-within:border-brand", errors.place ? "border-red-400" : "border-line")}>
             <span className="flex items-center px-3 text-muted"><MapPin className="size-4" aria-hidden /></span>
             <input id="quote-place" value={q.place} onChange={set("place")} maxLength={LIMITS.place}

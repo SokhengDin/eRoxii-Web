@@ -8,7 +8,7 @@
 
 import type { NextRequest } from "next/server";
 
-import { LANES, PROVINCES, SITE_TYPES, normalizeKhPhone, validateQuote, type QuoteInput } from "@/lib/quote";
+import { LANES, PRODUCTS, PROVINCES, SITE_TYPES, normalizeKhPhone, validateQuote, type QuoteInput } from "@/lib/quote";
 
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_IP = 5;
@@ -69,12 +69,12 @@ export async function POST(req: NextRequest) {
   const when     = new Date().toLocaleString("en-GB", { timeZone: "Asia/Phnom_Penh", dateStyle: "medium", timeStyle: "short" });
 
   const lines = [
-    "<b>New quotation request: Parking ALPR</b>",
+    `<b>New quotation request: ${PRODUCTS[q.product || ""] || PRODUCTS.parking}</b>`,
     "",
     `<b>Name:</b> ${esc(q.name.trim())}`,
     `<b>Phone:</b> ${esc(phone)}`,
     `<b>Email:</b> ${esc(q.email.trim())}`,
-    `<b>Parking place:</b> ${esc(q.place.trim())}`,
+    `<b>${q.product === "truck" ? "Site" : "Parking place"}:</b> ${esc(q.place.trim())}`,
     `<b>Province:</b> ${province.name.en} (${province.name.km})`,
     siteType ? `<b>Type of site:</b> ${siteType.name.en}` : "",
     lanes ? `<b>Lanes:</b> ${lanes.name.en}` : "",
