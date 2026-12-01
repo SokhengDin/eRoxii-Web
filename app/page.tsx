@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
+import { LiveShot } from "@/components/LiveShot";
 import { ButtonLink, Card, IconTile, Pill, Section, SectionHead, Shot, Stat } from "@/components/ui";
 import { CONTACT } from "@/components/Footer";
 import { useShotSrc } from "@/components/Walkthrough";
@@ -21,9 +22,8 @@ const PRODUCTS = [
     },
     tags:  ["YOLO + OCR", "Gate relay", "KHQR"],
     links: [
-      { href: "/parking", label: { km: "មើលប្រព័ន្ធ", en: "See the system" }, external: false },
+      { href: "/parking#day", label: { km: "មើលប្រព័ន្ធ", en: "See the system" }, external: false },
       { href: "/parking#quote", label: { km: "ស្នើសុំតម្លៃ", en: "Request a quote" }, external: false },
-      { href: "https://alpr-condo-271.eroxii.com/dashboard", label: { km: "ផ្ទាំងគ្រប់គ្រងផ្ទាល់", en: "Live dashboard" }, external: true },
     ],
   },
   {
@@ -94,7 +94,7 @@ export default function Home() {
               <ButtonLink href="/parking" icon={SquareParking} variant="outline">{pick({ km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" })}</ButtonLink>
             </div>
           </div>
-          <Shot priority src={src("pay")} alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
+          <LiveShot priority src={src("pay")} alt={pick({ km: "ផ្ទាំងបេឡាករ ប្រព័ន្ធចំណត eRoxii", en: "Cashier screen of the eRoxii parking system" })} />
         </div>
       </Section>
 

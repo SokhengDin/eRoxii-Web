@@ -88,9 +88,9 @@ export function ButtonLink({ href, children, icon: Icon, variant = "primary", ex
 
 // Shot: a real screen of a product in a browser-like frame.
 // Phones get the 960 px copy; the first screen on a page (priority) loads at once, the rest when scrolled near.
-export function Shot({ src, alt, className, priority = false }: { src: string; alt: string; className?: string; priority?: boolean }) {
+export function Shot({ src, alt, className, priority = false, children }: { src: string; alt: string; className?: string; priority?: boolean; children?: ReactNode }) {
   return (
-    <figure className={cx("overflow-hidden rounded-xl border border-line bg-white shadow-lg shadow-slate-900/5", className)}>
+    <figure className={cx("relative overflow-hidden rounded-xl border border-line bg-white shadow-lg shadow-slate-900/5", className)}>
       <img
         src={src}
         srcSet={`${src.replace(/\.webp$/, "-sm.webp")} 960w, ${src} 2160w`}
@@ -103,6 +103,7 @@ export function Shot({ src, alt, className, priority = false }: { src: string; a
         decoding="async"
         className="block aspect-[16/10] h-auto w-full bg-wash"
       />
+      {children}
     </figure>
   );
 }

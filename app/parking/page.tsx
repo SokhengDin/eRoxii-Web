@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  BadgeCheck, Banknote, Camera, CarFront, CircleCheck, Cpu, ExternalLink, EyeOff, FileSpreadsheet,
+  BadgeCheck, Banknote, Camera, CarFront, CircleCheck, Cpu, Presentation, EyeOff, FileSpreadsheet,
   Fingerprint, Gauge, KeyRound, Languages, LogIn, Mail, PlugZap, QrCode, ReceiptText, Repeat2,
   Phone, ScanLine, SearchX, ShieldCheck, SquareParking, TicketX, UserCog, UserRound, Users, Wallet,
 } from "lucide-react";
@@ -11,6 +11,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
 import { ButtonLink, Card, Feature, IconTile, Pill, Section, SectionHead, Shot, Stat, cx } from "@/components/ui";
+import { LiveShot } from "@/components/LiveShot";
 import { PlateDemo } from "@/components/PlateDemo";
 import { Walkthrough, useShotSrc, type Step } from "@/components/Walkthrough";
 import { Gallery, type GalleryItem } from "@/components/Gallery";
@@ -165,12 +166,12 @@ export default function Parking() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="#quote" icon={Mail}>{pick({ km: "ស្នើសុំតម្លៃ", en: "Request a quote" })}</ButtonLink>
-              <ButtonLink href="https://alpr-condo-271.eroxii.com/dashboard" icon={ExternalLink} variant="outline" external>
-                {pick({ km: "ផ្ទាំងគ្រប់គ្រងផ្ទាល់", en: "Live dashboard" })}
+              <ButtonLink href="#day" icon={Presentation} variant="outline">
+                {pick({ km: "មើលប្រព័ន្ធ", en: "See the system" })}
               </ButtonLink>
             </div>
           </div>
-          <Shot priority src={src("pay")} alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
+          <LiveShot priority src={src("pay")} alt={pick({ km: "អេក្រង់បេឡាករ ពេលរថយន្តកំពុងបង់ប្រាក់", en: "Cashier screen while a car pays at the exit" })} />
         </div>
       </Section>
 
@@ -215,7 +216,9 @@ export default function Parking() {
           ))}
         </div>
         <div role="tabpanel" className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <Shot src={src(current.shot)} alt={pick(current.name)} />
+          {current.shot === "pay"
+            ? <LiveShot src={src(current.shot)} alt={pick(current.name)} />
+            : <Shot src={src(current.shot)} alt={pick(current.name)} />}
           <Card>
             <div className="flex items-center gap-3">
               <IconTile icon={current.icon} />
