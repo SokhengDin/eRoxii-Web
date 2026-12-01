@@ -1,11 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 export type Lang = "km" | "en";
 
-const KEY   = "eroxii:lang";
-const EVENT = "eroxii:lang";
+const KEY = "eroxii:lang";
 
 type LangState = {
   lang:    Lang;
@@ -14,45 +14,30 @@ type LangState = {
 
 const LangContext = createContext<LangState>({ lang: "km", setLang: () => {} });
 
-// The language lives in localStorage, read through useSyncExternalStore: Khmer on the server and on a
-// first visit, the saved choice afterwards, and every page follows a change at once.
-// chosen: this visit's choice, used when storage is blocked (private mode, disabled cookies).
-let chosen: Lang | null = null;
+// The language comes from the address: Khmer at /, /parking, /truck and English under /en.
+// Each language is a real page that search engines can index, and a link always opens in the
+// language it was shared in.
 
-function readLang(): Lang {
-  if (chosen) return chosen;
-  try {
-    return localStorage.getItem(KEY) === "en" ? "en" : "km";
-  } catch {
-    return "km";
-  }
+// localized: the same page in another language ("/parking#day" -> "/en/parking#day").
+export function localized(path: string, lang: Lang): string {
+  const [base, hash = ""] = path.split("#");
+  const bare = base.replace(/^\/en(?=\/|$)/, "") || "/";
+  const out  = lang === "en" ? (bare === "/" ? "/en" : `/en${bare}`) : bare;
+  return hash ? `${out}#${hash}` : out;
 }
 
-function subscribe(onChange: () => void) {
-  window.addEventListener(EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-export function LangProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, readLang, () => "km" as Lang);
+export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const router = useRouter();
+  const path   = usePathname();
 
   const setLang = useCallback((l: Lang) => {
-    chosen = l;
     try {
       localStorage.setItem(KEY, l);
     } catch {
-      /* not remembered: the page still switches for this visit */
+      /* not remembered: the switch still works */
     }
-    window.dispatchEvent(new Event(EVENT));
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    router.push(localized(path + window.location.hash, l), { scroll: false });
+  }, [router, path]);
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
 }
@@ -65,4 +50,10 @@ export function useLang() {
 export function usePick() {
   const { lang } = useLang();
   return <T,>(pair: { km: T; en: T }) => pair[lang];
+}
+
+// useHref: a site link in the current language.
+export function useHref() {
+  const { lang } = useLang();
+  return (path: string) => localized(path, lang);
 }

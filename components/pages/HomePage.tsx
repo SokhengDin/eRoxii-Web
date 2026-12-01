@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocalLink as Link } from "@/components/LocalLink";
 import {
   ArrowRight, BookOpen, Camera, ChartLine, ExternalLink, Gauge, Handshake, MapPin, Phone, Mail,
   ScanLine, ServerCog, SquareParking, Sun, Truck, Zap,

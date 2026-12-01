@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import { LocalLink as Link } from "@/components/LocalLink";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Languages, Mail, Menu, X } from "lucide-react";
 
-import { useLang, usePick } from "@/lib/i18n";
+import { localized, useLang, usePick } from "@/lib/i18n";
 import { cx } from "@/components/ui";
 
 const LINKS = [
@@ -22,7 +22,8 @@ export function Nav() {
   const path              = usePathname();
   const [open, setOpen]   = useState(false);
 
-  const toggleLang = () => setLang(lang === "km" ? "en" : "km");
+  const other    = lang === "km" ? "en" : "km";
+  const bare     = path.replace(/^\/en(?=\/|$)/, "") || "/";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
@@ -37,7 +38,7 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className={cx("text-sm transition-colors hover:text-ink", path === l.href ? "font-semibold text-brand" : "text-muted")}
+              className={cx("text-sm transition-colors hover:text-ink", bare === l.href ? "font-semibold text-brand" : "text-muted")}
             >
               {pick(l.label)}
             </Link>
@@ -45,14 +46,17 @@ export function Nav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <button
-            type="button"
-            onClick={toggleLang}
+          {/* A real link to the same page in the other language, so search engines find both. */}
+          <a
+            href={localized(path, other)}
+            hrefLang={other}
+            lang={other}
+            onClick={(e) => { e.preventDefault(); setLang(other); }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm text-ink hover:bg-wash"
           >
             <Languages className="size-4" aria-hidden />
             {lang === "km" ? "English" : "ខ្មែរ"}
-          </button>
+          </a>
           <Link href="/#contact" className="hidden items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 sm:inline-flex">
             <Mail className="size-4" aria-hidden />
             {pick({ km: "ទំនាក់ទំនង", en: "Contact us" })}

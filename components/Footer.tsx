@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocalLink as Link } from "@/components/LocalLink";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
