@@ -64,7 +64,7 @@ export type QuoteInput = {
 };
 
 // The products a quote can be for.
-export const PRODUCTS: Record<string, string> = { parking: "Parking ALPR", truck: "Truck monitoring" };
+export const PRODUCTS: Record<string, string> = { parking: "Parking ALPR", truck: "Truck monitoring", solar: "Solar monitoring" };
 
 export type QuoteField = "name" | "phone" | "email" | "place" | "province" | "siteType" | "lanes" | "message";
 

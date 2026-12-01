@@ -13,7 +13,7 @@ export const CONTACT = {
 const PRODUCTS = [
   { href: "/parking",                                  label: { km: "ប្រព័ន្ធចំណត ALPR", en: "Parking ALPR" },             external: false },
   { href: "/truck",                                    label: { km: "តាមដានរថយន្តដឹកខ្សាច់", en: "Truck monitoring" },    external: false },
-  { href: "https://solar-pi.eroxii.com/",              label: { km: "តាមដានថាមពលពន្លឺព្រះអាទិត្យ", en: "Solar monitoring" }, external: true },
+  { href: "/solar",                                    label: { km: "តាមដានថាមពលពន្លឺព្រះអាទិត្យ", en: "Solar monitoring" }, external: false },
 ];
 
 export function Footer() {

@@ -14,7 +14,7 @@ const WALK_SIZES = "(min-width: 1280px) 1180px, 100vw";
 
 export type Step = {
   shot:  string;
-  image?: string;   // a picture in /public used instead of the app screen named by shot
+  image?: string;   // a picture in /public used instead of the app screen named by shot; may hold {lang}
   ratio?: number;   // width / height of that picture (app screens are 16:10)
   icon:  LucideIcon;
   who:   { km: string; en: string };
@@ -48,7 +48,9 @@ export function Walkthrough({ steps }: { steps: Step[] }) {
   const step                    = steps[i];
   const running                 = playing && !held && visible;
 
-  const srcOf = useCallback((s: Step) => (s.image ? asset(s.image) : src(s.shot)), [src]);
+  const { lang }                = useLang();
+  // image may hold {lang} for pictures taken in both languages ("/solar/{lang}/boxes.webp")
+  const srcOf = useCallback((s: Step) => (s.image ? asset(s.image.replace("{lang}", lang)) : src(s.shot)), [src, lang]);
 
   const go = useCallback((n: number) => setI((n + steps.length) % steps.length), [steps.length]);
 

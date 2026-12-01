@@ -4,9 +4,9 @@ import type { Lang } from "@/lib/i18n";
 
 export const SITE = "https://eroxii.com";
 
-export type Page = "home" | "parking" | "truck";
+export type Page = "home" | "parking" | "truck" | "solar";
 
-const PATH: Record<Page, string> = { home: "/", parking: "/parking", truck: "/truck" };
+const PATH: Record<Page, string> = { home: "/", parking: "/parking", truck: "/truck", solar: "/solar" };
 
 // Search text per page and language. Khmer titles and descriptions use the words people type
 // in Cambodia; English for everyone else.
@@ -53,9 +53,23 @@ const TEXT: Record<Page, Record<Lang, { title: string; description: string; keyw
       ogAlt:       "Site cameras following a sand truck",
     },
   },
+  solar: {
+    km: {
+      title:       "ប្រព័ន្ធតាមដានថាមពលពន្លឺព្រះអាទិត្យ (សូឡា) ផ្ទាល់ | eRoxii",
+      description: "eRoxii Solar វាស់ខ្សែផ្ទាំងសូឡានីមួយៗ បង្ហាញថាមពលផ្ទាល់ ព្រមានភ្លាមៗពេលហ្វុយហ្ស៊ីបដាច់ និងផ្ញើរបាយការណ៍ PDF និង Excel ប្រចាំថ្ងៃទៅ Telegram។ សម្រាប់ដំបូល រោងចក្រ និងកសិដ្ឋានសូឡានៅកម្ពុជា។",
+      keywords:    ["តាមដានសូឡា", "ថាមពលពន្លឺព្រះអាទិត្យ", "ផ្ទាំងសូឡា", "ប្រព័ន្ធសូឡា", "ដំបូលសូឡា", "កសិដ្ឋានសូឡា", "របាយការណ៍ថាមពល", "កម្ពុជា"],
+      ogAlt:       "ផ្ទាំងគ្រប់គ្រង eRoxii Solar",
+    },
+    en: {
+      title:       "Live solar monitoring for every string | eRoxii",
+      description: "eRoxii Solar measures every string of your solar system, shows live power, warns you the moment a fuse blows and sends daily PDF and Excel reports to Telegram. For rooftops, factories and solar farms in Cambodia.",
+      keywords:    ["solar monitoring Cambodia", "solar string monitoring", "rooftop solar Phnom Penh", "solar farm monitoring", "solar energy report", "PV monitoring"],
+      ogAlt:       "The eRoxii Solar dashboard",
+    },
+  },
 };
 
-const OG: Record<Page, string> = { home: "/og/home.jpg", parking: "/og/parking.jpg", truck: "/og/truck.jpg" };
+const OG: Record<Page, string> = { home: "/og/home.jpg", parking: "/og/parking.jpg", truck: "/og/truck.jpg", solar: "/og/solar.jpg" };
 
 export function url(page: Page, lang: Lang): string {
   const p = PATH[page];
@@ -115,7 +129,7 @@ export function jsonLd(page: Page, lang: Lang) {
       url:           `${SITE}${url(page, lang)}`,
       provider:      { "@id": `${SITE}/#org` },
       areaServed:    { "@type": "Country", name: "Cambodia" },
-      serviceType:   page === "parking" ? "Smart parking system" : "Construction site truck monitoring",
+      serviceType:   page === "parking" ? "Smart parking system" : page === "truck" ? "Construction site truck monitoring" : "Solar power monitoring",
       inLanguage:    lang,
       image:         `${SITE}${OG[page]}`,
     });

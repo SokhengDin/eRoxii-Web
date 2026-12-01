@@ -6,6 +6,7 @@ const PAGES: { page: Page; priority: number }[] = [
   { page: "home",    priority: 1.0 },
   { page: "parking", priority: 0.9 },
   { page: "truck",   priority: 0.8 },
+  { page: "solar",   priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

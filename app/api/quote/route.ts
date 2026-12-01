@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     `<b>Name:</b> ${esc(q.name.trim())}`,
     `<b>Phone:</b> ${esc(phone)}`,
     `<b>Email:</b> ${esc(q.email.trim())}`,
-    `<b>${q.product === "truck" ? "Site" : "Parking place"}:</b> ${esc(q.place.trim())}`,
+    `<b>${q.product && q.product !== "parking" ? "Site" : "Parking place"}:</b> ${esc(q.place.trim())}`,
     `<b>Province:</b> ${province.name.en} (${province.name.km})`,
     siteType ? `<b>Type of site:</b> ${siteType.name.en}` : "",
     lanes ? `<b>Lanes:</b> ${lanes.name.en}` : "",

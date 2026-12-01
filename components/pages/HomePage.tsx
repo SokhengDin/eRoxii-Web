@@ -42,12 +42,13 @@ const PRODUCTS = [
     icon:  Sun,
     title: { km: "តាមដានថាមពលពន្លឺព្រះអាទិត្យ", en: "Solar monitoring" },
     body:  {
-      km: "ឧបករណ៍ IoT នៅលើប្រព័ន្ធពន្លឺព្រះអាទិត្យ បញ្ជូនទិន្នន័យផលិតថាមពលផ្ទាល់។ តាមដានការប្រើប្រាស់ ពេលផលិតខ្ពស់បំផុត និងសុខភាពប្រព័ន្ធ។",
-      en: "IoT hardware on solar installations streams live generation data. Follow consumption, generation peaks and system health.",
+      km: "វាស់ខ្សែផ្ទាំងសូឡានីមួយៗ បង្ហាញថាមពលផ្ទាល់ ព្រមានពេលហ្វុយហ្ស៊ីបដាច់ និងផ្ញើរបាយការណ៍ប្រចាំថ្ងៃទៅ Telegram។",
+      en: "Measures every string of a solar system, shows live power, warns when a fuse blows and sends a daily report to Telegram.",
     },
-    tags:  ["IoT", "TimescaleDB", "Real-time"],
+    tags:  ["Every string", "Fuse alarms", "Daily reports"],
     links: [
-      { href: "https://solar-pi.eroxii.com/", label: { km: "ផ្ទាំងគ្រប់គ្រងផ្ទាល់", en: "Live dashboard" }, external: true },
+      { href: "/solar#day", label: { km: "មើលប្រព័ន្ធ", en: "See the system" }, external: false },
+      { href: "/solar#quote", label: { km: "ស្នើសុំតម្លៃ", en: "Request a quote" }, external: false },
     ],
   },
 ];

@@ -20,9 +20,25 @@ const FIELD_ERRORS: Partial<Record<QuoteField, { km: string; en: string }>> = {
   email: { km: "សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវ", en: "Enter a valid email" },
 };
 
+// Example answers shown in the empty fields, per product.
+const HINTS = {
+  parking: {
+    place:   { km: "ឧ. ខុនដូ ABC ផ្លូវ ២៧១ ខណ្ឌមានជ័យ", en: "e.g. ABC Condo, Street 271, Mean Chey" },
+    message: { km: "ឧ. មានរថយន្តប្រហែល ៣០០ គ្រឿងក្នុងមួយថ្ងៃ ចង់បង់ប្រាក់តាម KHQR", en: "e.g. about 300 cars a day, we want KHQR payment" },
+  },
+  truck: {
+    place:   { km: "ឧ. ការដ្ឋានសំណង់ ផ្លូវជាតិលេខ ៤ ខេត្តកណ្ដាល", en: "e.g. construction site, National Road 4, Kandal" },
+    message: { km: "ឧ. រថយន្តដឹកខ្សាច់ប្រហែល ៥០ ជើងក្នុងមួយថ្ងៃ ច្រកចូល និងចេញតែមួយ", en: "e.g. about 50 sand truck trips a day, one gate in and out" },
+  },
+  solar: {
+    place:   { km: "ឧ. រោងចក្រ ABC ដំបូលសូឡា ខណ្ឌពោធិ៍សែនជ័យ", en: "e.g. ABC factory rooftop, Pou Senchey" },
+    message: { km: "ឧ. ប្រព័ន្ធ 200 kW ប្រអប់បញ្ចូល ៦ មាន inverter ២", en: "e.g. 200 kW system, 6 combiner boxes, 2 inverters" },
+  },
+} as const;
+
 // QuoteForm: a quotation request for a site in Cambodia, sent to the team on Telegram.
 // product says which page it came from; siteType preselects the type of site.
-export function QuoteForm({ product = "parking", siteType = "" }: { product?: "parking" | "truck"; siteType?: string } = {}) {
+export function QuoteForm({ product = "parking", siteType = "" }: { product?: "parking" | "truck" | "solar"; siteType?: string } = {}) {
   const pick                    = usePick();
   const { lang }                = useLang();
   const [q, setQ]               = useState<QuoteInput>({ ...EMPTY, siteType });
@@ -98,11 +114,11 @@ export function QuoteForm({ product = "parking", siteType = "" }: { product?: "p
             {PROVINCES.map((p) => <option key={p.code} value={p.code}>{pick(p.name)}</option>)}
           </select>
         </Field>
-        <Field id="place" label={pick(product === "truck" ? { km: "ឈ្មោះ ឬអាសយដ្ឋានការដ្ឋាន", en: "Site (name or address)" } : { km: "ឈ្មោះ ឬអាសយដ្ឋានចំណត", en: "Parking place (name or address)" })} required error={errorText("place")} wide>
+        <Field id="place" label={pick(product === "parking" ? { km: "ឈ្មោះ ឬអាសយដ្ឋានចំណត", en: "Parking place (name or address)" } : { km: "ឈ្មោះ ឬអាសយដ្ឋានទីតាំង", en: "Site (name or address)" })} required error={errorText("place")} wide>
           <div className={cx("flex items-stretch overflow-hidden rounded-lg border bg-white focus-within:border-brand", errors.place ? "border-red-400" : "border-line")}>
             <span className="flex items-center px-3 text-muted"><MapPin className="size-4" aria-hidden /></span>
             <input id="quote-place" value={q.place} onChange={set("place")} maxLength={LIMITS.place}
-                   placeholder={pick({ km: "ឧ. ខុនដូ ABC ផ្លូវ ២៧១ ខណ្ឌមានជ័យ", en: "e.g. ABC Condo, Street 271, Mean Chey" })}
+                   placeholder={pick(HINTS[product].place)}
                    className="min-w-0 flex-1 py-2.5 pr-3 text-sm outline-none" />
           </div>
         </Field>
@@ -120,7 +136,7 @@ export function QuoteForm({ product = "parking", siteType = "" }: { product?: "p
         </Field>
         <Field id="message" label={pick({ km: "សារបន្ថែម", en: "Anything else" })} error={errorText("message")} wide>
           <textarea id="quote-message" value={q.message} onChange={set("message")} maxLength={LIMITS.message} rows={3}
-                    placeholder={pick({ km: "ឧ. មានរថយន្តប្រហែល ៣០០ គ្រឿងក្នុងមួយថ្ងៃ ចង់បង់ប្រាក់តាម KHQR", en: "e.g. about 300 cars a day, we want KHQR payment" })}
+                    placeholder={pick(HINTS[product].message)}
                     className={input(!!errors.message)} />
         </Field>
 
