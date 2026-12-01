@@ -4,8 +4,6 @@
 //   TELEGRAM_BOT_TOKEN        bot token from @BotFather
 //   TELEGRAM_CHAT_ID          chat (or group) that receives the requests
 //   TELEGRAM_THREAD_ID        optional: topic id in a forum group
-//   QUOTE_COUNTRY_HEADER      optional: a header set by the proxy with the visitor's country code
-//                             (cf-ipcountry behind Cloudflare); anything but KH is refused
 //   TELEGRAM_API_BASE         optional: defaults to https://api.telegram.org (tests point it at a fake)
 
 import type { NextRequest } from "next/server";
@@ -41,12 +39,6 @@ function reply(status: number, body: Record<string, unknown>) {
 }
 
 export async function POST(req: NextRequest) {
-  const countryHeader = process.env.QUOTE_COUNTRY_HEADER;
-  if (countryHeader) {
-    const country = (req.headers.get(countryHeader) || "").toUpperCase();
-    if (country && country !== "KH") return reply(403, { ok: false, error: "cambodia_only" });
-  }
-
   let q: QuoteInput;
   try {
     q = await req.json();

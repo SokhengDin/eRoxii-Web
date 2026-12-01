@@ -11,6 +11,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { usePick } from "@/lib/i18n";
 import { ButtonLink, Card, Feature, IconTile, Pill, Section, SectionHead, Shot, Stat, cx } from "@/components/ui";
+import { PlateDemo } from "@/components/PlateDemo";
 import { Walkthrough, useShotSrc, type Step } from "@/components/Walkthrough";
 import { Gallery, type GalleryItem } from "@/components/Gallery";
 import { QuoteForm } from "@/components/QuoteForm";
@@ -185,7 +186,7 @@ export default function Parking() {
       <Section id="day" wash>
         <SectionHead
           title={pick({ km: "មួយថ្ងៃនៅច្រកចំណត", en: "A day at the gate" })}
-          sub={pick({ km: "អេក្រង់ពិតពីការសាកល្បងមួយថ្ងៃពេញ ពីការចូលប្រព័ន្ធ ដល់របាយការណ៍របស់ម្ចាស់។ ចុចលើជំហាននីមួយៗ។", en: "Real screens from one full day we walked through, from signing in to the owner's reports. Click any step." })}
+          sub={pick({ km: "អេក្រង់ពិតពីការសាកល្បងមួយថ្ងៃពេញ ពីការចូលប្រព័ន្ធ ដល់របាយការណ៍របស់ម្ចាស់។ ស្លាយចាក់ដោយខ្លួនឯង ឬអូសដើម្បីប្តូរ។", en: "Real screens from one full day we walked through, from signing in to the owner's reports. The slides play by themselves; swipe or use the arrows to move." })}
         />
         <Walkthrough steps={DAY} />
       </Section>
@@ -281,7 +282,7 @@ export default function Parking() {
             </ol>
           </div>
           <div className="space-y-4">
-            <Shot src={src("plates")} alt={pick({ km: "បញ្ជីស្លាកលេខដែលអានបាន", en: "List of plates read today" })} />
+            <PlateDemo />
             <div className="grid grid-cols-2 gap-4">
               <Feature icon={Cpu} title={pick({ km: "ដំណើរការនៅទីតាំង", en: "Runs on site" })} body={pick({ km: "ច្រកនៅតែដំណើរការ ទោះអ៊ីនធឺណិតដាច់។", en: "Gates keep working when the internet is down." })} />
               <Feature icon={FileSpreadsheet} title={pick({ km: "របាយការណ៍ Excel និង PDF", en: "Excel and PDF reports" })} body={pick({ km: "ផ្ញើតាម Telegram ជារៀងរាល់ថ្ងៃ។", en: "Sent to Telegram every day." })} />

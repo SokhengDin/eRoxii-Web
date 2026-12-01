@@ -106,7 +106,7 @@ const jsonLd = {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: "din.sokheng08@gmail.com",
-      telephone: "+855-11-542-766",
+      telephone: "+855-97-859-6749",
       areaServed: "KH",
       availableLanguage: ["en", "km"],
     },

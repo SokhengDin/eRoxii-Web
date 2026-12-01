@@ -46,7 +46,7 @@ public/
 ## Contact (in footer + JSON-LD)
 - din.sokheng08@gmail.com
 - klengvireak@gmail.com
-- +855 011 542 766
+- +855 097 859 6749
 - Phnom Penh, Cambodia
 
 © 2026 eRoxii · ElectRobonics Matrix and Innovative Integration
@@ -56,7 +56,7 @@ public/
 server (Cambodian phone, one of the 25 provinces, field limits; rules in lib/quote.ts), drops bots that fill
 the hidden honeypot field, allows 5 requests per address per hour, and sends the request to Telegram.
 Copy `.env.example` to `.env` and set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (the bot must be in the
-chat). Behind Cloudflare, set `QUOTE_COUNTRY_HEADER=cf-ipcountry` to refuse visitors outside Cambodia.
+chat).
 Without the token the form answers "could not send" and the site keeps working.
 
 ## Deploy

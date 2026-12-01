@@ -7,7 +7,7 @@ import { usePick } from "@/lib/i18n";
 
 export const CONTACT = {
   emails: ["din.sokheng08@gmail.com", "klengvireak@gmail.com"],
-  phone:  { label: "+855 011 542 766", href: "tel:+855011542766" },
+  phone:  { label: "+855 097 859 6749", href: "tel:+855978596749" },
 };
 
 const PRODUCTS = [

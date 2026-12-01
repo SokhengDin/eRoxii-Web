@@ -26,7 +26,7 @@ export function QuoteForm() {
   const { lang }                = useLang();
   const [q, setQ]               = useState<QuoteInput>(EMPTY);
   const [errors, setErrors]     = useState<ReturnType<typeof validateQuote>>({});
-  const [state, setState]       = useState<"idle" | "sending" | "sent" | "failed" | "limited" | "region">("idle");
+  const [state, setState]       = useState<"idle" | "sending" | "sent" | "failed" | "limited">("idle");
 
   const set = (k: keyof QuoteInput) => (e: { target: { value: string } }) => {
     setQ((o) => ({ ...o, [k]: e.target.value }));
@@ -53,7 +53,7 @@ export function QuoteForm() {
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.ok) { setState("sent"); setQ(EMPTY); return; }
       if (res.status === 422 && body.fields) { setErrors(body.fields); setState("idle"); return; }
-      setState(res.status === 429 ? "limited" : res.status === 403 ? "region" : "failed");
+      setState(res.status === 429 ? "limited" : "failed");
     } catch {
       setState("failed");
     }
@@ -129,14 +129,12 @@ export function QuoteForm() {
         </div>
       </div>
 
-      {(state === "failed" || state === "limited" || state === "region") && (
+      {(state === "failed" || state === "limited") && (
         <p role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           {state === "limited"
             ? pick({ km: "អ្នកបានផ្ញើសំណើច្រើនពេក។ សូមព្យាយាមម្តងទៀតក្រោយមួយម៉ោង ឬទូរស័ព្ទមកយើង។", en: "Too many requests from here. Try again in an hour, or call us." })
-            : state === "region"
-              ? pick({ km: "សំណើតម្លៃអាចផ្ញើបានតែពីប្រទេសកម្ពុជាប៉ុណ្ណោះ។", en: "Quotation requests can only be sent from Cambodia." })
-              : pick({ km: "មិនអាចផ្ញើបានទេពេលនេះ។ សូមព្យាយាមម្តងទៀត ឬទូរស័ព្ទមកយើង។", en: "Could not send it right now. Try again, or call us." })}
+            : pick({ km: "មិនអាចផ្ញើបានទេពេលនេះ។ សូមព្យាយាមម្តងទៀត ឬទូរស័ព្ទមកយើង។", en: "Could not send it right now. Try again, or call us." })}
         </p>
       )}
 
