@@ -138,9 +138,9 @@ const CONTROLS = [
 
 const PIPELINE = [
   { icon: Camera,     title: { km: "កាមេរ៉ា", en: "Camera" },                  body: { km: "ចាប់រូបភាពពេលរថយន្តមកដល់ច្រក។", en: "Grabs frames when a car reaches the gate." } },
-  { icon: ScanLine,   title: { km: "រកស្លាកលេខ", en: "Find the plate" },        body: { km: "ម៉ូដែល YOLO ដែលបង្វឹកលើស្លាកលេខកម្ពុជា (mAP50 0.943)។", en: "A YOLO model trained on Cambodian plates (mAP50 0.943)." } },
-  { icon: Languages,  title: { km: "អានតួអក្សរ", en: "Read the text" },         body: { km: "OCR អានស្លាកលេខខ្មែរ និងអង់គ្លេស ហើយផ្ទៀងជាមួយស្លាកលេខដែលស្គាល់។", en: "OCR reads Khmer and English plates and checks them against known plates." } },
-  { icon: LogIn,      title: { km: "ច្រកបើក", en: "Open the gate" },             body: { km: "ម៉ាស៊ីនមេសម្រេច ហើយបញ្ជាឱ្យ Relay បើកច្រក។", en: "The server decides and tells the relay to open the gate." } },
+  { icon: ScanLine,   title: { km: "រកស្លាកលេខ", en: "Find the plate" },        body: { km: "AI ដែលបង្វឹកលើស្លាកលេខកម្ពុជា រកឃើញស្លាកលេខក្នុងរូបភាព។", en: "AI trained on Cambodian plates finds the plate in the picture." } },
+  { icon: Languages,  title: { km: "អានតួអក្សរ", en: "Read the text" },         body: { km: "អានស្លាកលេខខ្មែរ និងអង់គ្លេស ហើយផ្ទៀងជាមួយស្លាកលេខដែលស្គាល់។", en: "Reads Khmer and English plates and checks them against known plates." } },
+  { icon: LogIn,      title: { km: "ច្រកបើក", en: "Open the gate" },             body: { km: "ប្រព័ន្ធសម្រេច ហើយបើករបាំងច្រក។", en: "The system decides and opens the barrier." } },
 ];
 
 export default function Parking() {
@@ -178,7 +178,7 @@ export default function Parking() {
       <Section className="pt-0 sm:pt-0">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Stat icon={SquareParking} label={pick({ km: "ស្ថានីយ៍កំពុងដំណើរការ", en: "Stations running" })} value={pick({ km: "៨+", en: "8+" })} />
-          <Stat icon={Gauge} label={pick({ km: "ភាពត្រឹមត្រូវរកស្លាកលេខ (mAP50)", en: "Plate detection (mAP50)" })} value="0.943" />
+          <Stat icon={Gauge} label={pick({ km: "ច្រកនៅតែដំណើរការ", en: "Gates keep working" })} value={pick({ km: "ទោះអ៊ីនធឺណិតដាច់", en: "Even offline" })} />
           <Stat icon={Languages} label={pick({ km: "ស្លាកលេខ", en: "Plates read" })} value={pick({ km: "ខ្មែរ និងអង់គ្លេស", en: "Khmer and English" })} />
           <Stat icon={QrCode} label={pick({ km: "ការបង់ប្រាក់", en: "Payment" })} value={pick({ km: "រៀល ដុល្លារ KHQR", en: "Riel, dollars, KHQR" })} />
         </div>
@@ -263,8 +263,8 @@ export default function Parking() {
             <SectionHead
               title={pick({ km: "AI ដែលស្គាល់ស្លាកលេខកម្ពុជា", en: "AI that knows Cambodian plates" })}
               sub={pick({
-                km: "ម៉ូដែលរបស់យើងបង្វឹកលើស្លាកលេខកម្ពុជា ហើយដំណើរការលើកុំព្យូទ័រនៅស្ថានីយ៍ សូម្បីតែកាតក្រាហ្វិកចាស់ GTX 1050 Ti (ONNX)។",
-                en: "Our models are trained on Cambodian plates and run on the station's own computer, even on an older GTX 1050 Ti graphics card (ONNX).",
+                km: "AI របស់យើងបង្វឹកលើស្លាកលេខកម្ពុជា ហើយដំណើរការលើកុំព្យូទ័រនៅស្ថានីយ៍ផ្ទាល់ សូម្បីតែកុំព្យូទ័រធម្មតា។",
+                en: "Our AI is trained on Cambodian plates and runs on the station's own computer, even an ordinary one.",
               })}
             />
             <ol className="space-y-3">

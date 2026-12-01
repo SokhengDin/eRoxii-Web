@@ -20,7 +20,7 @@ const PRODUCTS = [
       km: "កាមេរ៉ាអានស្លាកលេខនៅច្រកចូល និងចេញ បើកច្រកឱ្យសមាជិក គិតថ្លៃភ្ញៀវ ហើយកត់ត្រាគ្រប់ប្រាក់រៀល និងគ្រប់វេនការងារ។ ដំណើរការនៅស្ថានីយ៍ ៨។",
       en: "Cameras read plates at the entry and exit, open for members, price visitors, and record every riel and every shift. Running at 8 stations.",
     },
-    tags:  ["YOLO + OCR", "Gate relay", "KHQR"],
+    tags:  ["Plate reading", "Gate control", "KHQR"],
     links: [
       { href: "/parking#day", label: { km: "មើលប្រព័ន្ធ", en: "See the system" }, external: false },
       { href: "/parking#quote", label: { km: "ស្នើសុំតម្លៃ", en: "Request a quote" }, external: false },
@@ -33,7 +33,7 @@ const PRODUCTS = [
       km: "កាមេរ៉ាច្រើនតាមដានរថយន្តដឹកខ្សាច់ និងថ្មដែលចូលការដ្ឋាន អានស្លាកលេខ និងកត់ត្រាពេលចូល និងចេញ ជាមួយរបាយការណ៍ប្រចាំថ្ងៃ។",
       en: "Several cameras follow the sand and rock trucks entering a site, read their plates and log each entry and exit, with daily reports.",
     },
-    tags:  ["Cross-camera", "Tracking", "Telegram"],
+    tags:  ["Every camera", "Truck tracking", "Telegram"],
     links: [
       { href: "https://truck.eroxii.com", label: { km: "មើលលទ្ធផល", en: "See the results" }, external: true },
     ],
@@ -103,7 +103,7 @@ export default function Home() {
           <Stat icon={SquareParking} label={pick({ km: "ស្ថានីយ៍ចំណត ALPR", en: "Parking ALPR stations" })} value={pick({ km: "៨", en: "8" })} />
           <Stat icon={Truck} label={pick({ km: "ការដ្ឋានតាមដានរថយន្ត", en: "Truck monitoring sites" })} value={pick({ km: "១", en: "1" })} />
           <Stat icon={Sun} label={pick({ km: "ប្រព័ន្ធពន្លឺព្រះអាទិត្យ", en: "Solar sites monitored" })} value={pick({ km: "១", en: "1" })} />
-          <Stat icon={Gauge} label={pick({ km: "ភាពត្រឹមត្រូវរកស្លាកលេខ (mAP50)", en: "Plate detection (mAP50)" })} value="0.943" />
+          <Stat icon={Gauge} label={pick({ km: "ច្រកនៅតែដំណើរការ", en: "Gates keep working" })} value={pick({ km: "ទោះអ៊ីនធឺណិតដាច់", en: "Even offline" })} compact />
         </div>
       </Section>
 
@@ -203,8 +203,8 @@ export default function Home() {
               </h3>
               <p className="mt-1.5 text-sm text-muted">
                 {pick({
-                  km: "ពីការតភ្ជាប់ Relay និង Modbus RTU ដល់ Docker, ការដំណើរការម៉ូដែល YOLO លើ GPU និងផ្ទាំងគ្រប់គ្រងផ្ទាល់។",
-                  en: "From relay wiring and Modbus RTU to Docker, YOLO inference on the GPU and the live dashboard.",
+                  km: "ពីការភ្ជាប់របាំងច្រក ដល់ការអានស្លាកលេខ ការទូទាត់ និងផ្ទាំងគ្រប់គ្រងផ្ទាល់។",
+                  en: "From wiring the barrier to reading plates, taking payment and the live dashboard.",
                 })}
               </p>
             </div>

@@ -36,9 +36,7 @@ export const metadata: Metadata = {
     "ALPR",
     "license plate recognition",
     "smart parking Cambodia",
-    "YOLOv8",
     "solar monitoring",
-    "edge AI",
     "Phnom Penh tech startup",
   ],
   authors: [
